@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netpunkt Handyshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Saira:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday local shop in Floridsdorf, friendly and direct
+   IDEA the shop's own facade: black sign, pink letters, yellow window frames
+   PICTURE the real storefront photo, full width, title in its dark corner
+   COLOUR black and white with Netpunkt pink leading, shop-window yellow as the sharp accent
+   TYPE Saira (square letters like the logo) + Archivo
+   LAYOUT laptop: photo band with title bottom-left; phone: photo, title, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f3f3f3);--soft:light-dark(#555,#b9b9b9);--pk:#e6007e;--pk2:light-dark(#c4006b,#ff3aa0);--ye:#ffd200;--blk:#141414;--line:light-dark(#e6e6e6,#2c2c2c);--panel:light-dark(#f6f6f6,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Saira,Archivo,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:21px}
+p{margin:0}
+.band{padding-block:clamp(40px,5vw,76px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--soft)}
+.pk{color:var(--pk2)}
+nav{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff;padding:8px max(5vw,16px);border-bottom:3px solid var(--pk)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo img{width:40px;height:40px;border-radius:8px;background:#fff;object-fit:cover}
+.logo span{font-family:Saira,sans-serif;font-weight:700;font-size:22px;letter-spacing:.02em}
+.logo b{color:var(--pk);font-weight:700}
+nav a.l{text-decoration:none;font-weight:500;padding:10px 0}
+nav a.l:hover{color:var(--pk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.p{background:var(--pk);color:#fff}
+.btn.s{border-color:#fff;color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.hero{position:relative;background:var(--blk);color:#fff;min-height:clamp(320px,36vw,440px);display:grid;align-items:end;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.8) 80%)}
+.hero .in{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(20px,3vw,36px)}
+.hero .g{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(32px,4vw,50px)}
+.hero p{font-size:17px;color:#e9e9e9;max-width:32em}
+.open{display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;font-weight:500;margin-bottom:18px}
+.open b{width:10px;height:10px;border-radius:50%;background:#999}
+.open.on b{background:#4dff9a;box-shadow:0 0 0 4px rgba(77,255,154,.25)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.strip{background:var(--ye);color:#141414;padding:14px max(5vw,16px);font-weight:700}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card svg{width:42px;height:42px}
+.card p{color:var(--soft)}
+.card.dk{background:var(--blk);color:#fff;border-color:var(--blk)}
+.card.dk p{color:#cfcfcf}
+.extra{margin-top:22px;color:var(--soft)}
+.pf{background:var(--pk);color:#fff}
+.pf .g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.price{font-family:Saira,sans-serif;font-weight:800;font-size:clamp(64px,9vw,112px);line-height:1;margin:18px 0 6px;white-space:nowrap}
+.price small{font-size:.4em;font-weight:600}
+.pf ul{padding-left:20px;margin:18px 0 0;font-size:17px}
+.pf img{border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.3);max-height:560px;margin-inline:auto}
+.pak .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.carriers{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.chip{font-family:Saira,sans-serif;font-weight:700;font-size:18px;padding:6px 18px;border-radius:8px;border:2px solid var(--ink)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.list li{padding-left:22px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;background:var(--pk);border-radius:2px}
+.steps{display:grid;gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.step span{width:44px;height:44px;border-radius:10px;background:var(--blk);color:var(--ye);font:700 20px Saira,sans-serif;display:grid;place-items:center}
+:root[data-theme=dark] .step span{background:#000}
+.rep{background:var(--panel)}
+.rep .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.rep ul.t{padding-left:20px;margin:18px 0;color:var(--soft)}
+form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--pk)}
+.ok{display:none;background:var(--blk);color:#fff;border-left:5px solid var(--pk);border-radius:10px;padding:16px 18px}
+.ok.show{display:block}
+.err{color:var(--pk2);font-size:14px;font-weight:500;min-height:1em}
+.info .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:17px}
+td{padding:12px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.today td{font-weight:700}
+tr.today td:first-child::after{content:" (heute)";font-weight:500;color:var(--pk2)}
+address{font-style:normal;font-size:18px;margin:20px 0 16px;line-height:1.6}
+.photo2{border-radius:14px;margin-top:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+footer{background:var(--blk);color:#cfcfcf;border-top:3px solid var(--pk)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start}
+footer a{color:#fff}
+footer img{width:84px;border-radius:10px;background:#fff}
+@media(max-width:860px){.hero .g,.pak .g,.rep .g,.info .g,.pf .g{grid-template-columns:minmax(0,1fr)}.pf img{max-height:440px}}
+@media(max-width:600px){nav a.l{display:none}.row2{grid-template-columns:minmax(0,1fr)}.btns .btn{flex:1 1 auto}.hero{min-height:400px}.hero img{object-position:22% 30%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="img/logo.jpg" alt="Netpunkt Logo"><span>NET<b>PUNKT</b></span></a>
+  <a class="l" href="#leistungen">Leistungen</a>
+  <a class="l" href="#passfoto">Passfoto</a>
+  <a class="l" href="#paketshop">Paketshop</a>
+  <a class="l" href="#kontakt">Öffnungszeiten</a>
+  <a class="btn p" href="#reparatur" style="min-height:40px;padding:0 16px">Reparatur anfragen</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <img src="img/laden.jpg" alt="Das Geschäft von Netpunkt in der Oswald-Redlich-Straße mit gelben Schaufenstern">
+  <div class="in"><div class="g">
+    <div>
+      <div class="open" id="open"><b></b><span>Öffnungszeiten werden geladen</span></div>
+      <h1>Dein Handyshop in Floridsdorf</h1>
+    </div>
+    <div>
+      <p>Reparatur, Passfotos, Zubehör, An- und Verkauf und Paketshop für GLS und DPD. Alles in der Oswald-Redlich-Straße 36.</p>
+      <div class="btns">
+        <a class="btn p" href="#reparatur">Reparatur anfragen</a>
+        <a class="btn s" href="#kontakt">So findest du uns</a>
+      </div>
+    </div>
+  </div></div>
+</header>
+
+<div class="strip"><div class="wrap">
+  <span>Passfotos ab 14,90 €</span><span>Paketshop GLS und DPD</span><span>Tel. 0699 126 37 530</span>
+</div></div>
+
+<section class="band" id="leistungen"><div class="wrap">
+  <h2>Alles rund ums Handy, <span class="pk">an einem Ort</span></h2>
+  <div class="svc">
+    <div class="card"><svg viewBox="0 0 44 44"><rect x="11" y="3" width="22" height="38" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 14l8 7-5 5 8 7" stroke="var(--pk)" stroke-width="3" fill="none"/></svg><h3>Reparatur</h3><p>Display, Akku, Ladebuchse, Kamera oder Wasserschaden bei allen gängigen Smartphones. Du erfährst den Preis, bevor wir reparieren.</p></div>
+    <div class="card"><svg viewBox="0 0 44 44"><rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="18" r="6" fill="var(--pk)"/><path d="M13 34c2-6 16-6 18 0" stroke="var(--pk)" stroke-width="3" fill="none"/></svg><h3>Passfoto</h3><p>Biometrische EU-Passfotos für Pass, Ausweis, Führerschein und Visum, in wenigen Minuten zum Mitnehmen.</p></div>
+    <div class="card"><svg viewBox="0 0 44 44"><path d="M8 26a14 14 0 0 1 28 0" stroke="currentColor" stroke-width="3" fill="none"/><rect x="5" y="25" width="8" height="12" rx="3" fill="var(--pk)"/><rect x="31" y="25" width="8" height="12" rx="3" fill="var(--pk)"/></svg><h3>Zubehör</h3><p>Hüllen, Panzerglas, Ladekabel für USB-C und Lightning, Netzteile, Kopfhörer und Powerbanks.</p></div>
+    <div class="card"><svg viewBox="0 0 44 44"><path d="M6 16h28l-6-6M38 28H10l6 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="22" r="3" fill="var(--pk)"/></svg><h3>An- und Verkauf</h3><p>Verkauf dein altes Handy fair an uns oder hol dir ein neues oder gebrauchtes Smartphone von Apple, Samsung oder Huawei.</p></div>
+    <div class="card"><svg viewBox="0 0 44 44"><rect x="10" y="20" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 20v-6a7 7 0 0 1 14 0" stroke="var(--pk)" stroke-width="3" fill="none"/></svg><h3>Entsperren</h3><p>Netzentsperrung (Unlock) für dein Smartphone, damit du jede SIM-Karte nutzen kannst.</p></div>
+    <div class="card dk"><svg viewBox="0 0 44 44"><path d="M6 14l16-8 16 8v18l-16 8-16-8z" fill="none" stroke="#fff" stroke-width="3"/><path d="M6 14l16 8 16-8M22 22v18" stroke="var(--ye)" stroke-width="3" fill="none"/></svg><h3>Paketshop GLS und DPD</h3><p>Pakete abgeben, abholen und Retouren erledigen, direkt bei uns im Geschäft.</p></div>
+  </div>
+  <p class="extra">Außerdem bei uns: Fax, Kopie und Druck.</p>
+</div></section>
+
+<section class="band pf" id="passfoto"><div class="wrap g">
+  <div>
+    <h2>Passfotos sofort zum Mitnehmen</h2>
+    <div class="price">14,90 € <small>für 6 Passbilder</small></div>
+    <ul>
+      <li>Biometrisch nach EU- und ICAO-Richtlinien</li>
+      <li>Für Reisepass, Personalausweis, Führerschein, Visum und mehr</li>
+      <li>In wenigen Minuten fertig, ohne Termin</li>
+    </ul>
+    <div class="btns"><a class="btn s" href="#kontakt">Öffnungszeiten ansehen</a></div>
+  </div>
+  <img src="img/passfoto.jpg" alt="Plakat Passfoto Partner bei Netpunkt: EU Passfotos 14,90 Euro für 6 Passbilder" loading="lazy">
+</div></section>
+
+<section class="band pak" id="paketshop"><div class="wrap g">
+  <div>
+    <h2>Paketshop für GLS und DPD</h2>
+    <div class="carriers"><span class="chip">GLS</span><span class="chip">DPD Pickup</span></div>
+    <ul class="list">
+      <li><b>Pakete abholen:</b> Wenn du nicht zu Hause warst, liegt dein Paket bei uns bereit.</li>
+      <li><b>Pakete abgeben:</b> Bring dein frankiertes Paket einfach während der Öffnungszeiten vorbei.</li>
+      <li><b>Retouren:</b> Rücksendungen an Onlineshops mit Retourenlabel oder QR-Code.</li>
+    </ul>
+  </div>
+  <div class="steps">
+    <h3 style="margin-bottom:6px">So holst du dein Paket ab</h3>
+    <div class="step"><span>1</span><p>Du bekommst eine Benachrichtigung per Karte, SMS oder E-Mail, dass dein Paket bei Netpunkt liegt.</p></div>
+    <div class="step"><span>2</span><p>Komm mit einem amtlichen Lichtbildausweis und der Sendungsnummer vorbei.</p></div>
+    <div class="step"><span>3</span><p>Abholen für jemand anderen? Dann brauchst du zusätzlich eine Vollmacht und den Ausweis der Person.</p></div>
+  </div>
+</div></section>
+
+<section class="band rep" id="reparatur"><div class="wrap g">
+  <div>
+    <h2>Reparatur anfragen</h2>
+    <p style="margin-top:16px;font-size:17px">Beschreib kurz, was kaputt ist. Wir melden uns mit einem Kostenvoranschlag, bevor wir etwas reparieren. Oder ruf uns direkt an: <b style="white-space:nowrap">0699 126 37 530</b>.</p>
+    <ul class="t">
+      <li>Displaybruch und Touch-Probleme</li>
+      <li>Akkutausch</li>
+      <li>Ladebuchse, Lautsprecher, Mikrofon</li>
+      <li>Kamera und Rückglas</li>
+      <li>Wasserschaden und Datenrettung</li>
+    </ul>
+    <p class="note">Viele Reparaturen sind am selben Tag fertig, je nach Modell und Ersatzteil.</p>
+  </div>
+  <form id="f" novalidate>
+    <div class="row2">
+      <label for="name">Name<input id="name" autocomplete="name" required></label>
+      <label for="tel">Telefon oder E-Mail<input id="tel" autocomplete="tel" required></label>
+    </div>
+    <div class="row2">
+      <label for="marke">Marke<select id="marke"><option>Apple</option><option>Samsung</option><option>Xiaomi</option><option>Google</option><option>Huawei</option><option>Anderes</option></select></label>
+      <label for="modell">Modell<input id="modell" placeholder="z. B. iPhone 13"></label>
+    </div>
+    <label for="problem">Was ist kaputt?<select id="problem"><option>Display</option><option>Akku</option><option>Ladebuchse</option><option>Kamera</option><option>Wasserschaden</option><option>Sonstiges</option></select></label>
+    <label for="msg">Beschreibung<textarea id="msg" placeholder="Was ist passiert? Seit wann?"></textarea></label>
+    <label class="chk" for="ds"><input type="checkbox" id="ds"><span>Ich bin einverstanden, dass Netpunkt meine Angaben zur Bearbeitung der Anfrage verwendet.</span></label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn p" type="submit">Anfrage senden</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<section class="band info" id="kontakt"><div class="wrap g">
+  <div>
+    <h2>Öffnungszeiten</h2>
+    <table id="hours"></table>
+  </div>
+  <div>
+    <h2>So findest du uns</h2>
+    <address><b>Netpunkt Handyshop</b><br>Oswald-Redlich-Straße 36/7/Top 5<br>1210 Wien<br>Telefon: <a href="tel:+4369912637530">0699 126 37 530</a><br>Instagram: <a href="https://www.instagram.com/netpunkt/">@netpunkt</a></address>
+    <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Oswald-Redlich-Stra%C3%9Fe+36%2C+1210+Wien">In Google Maps öffnen</a>
+    <img class="photo2" src="img/laden2.jpg" alt="Eingang von Netpunkt mit GLS- und DPD-Fahnen" loading="lazy">
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div style="display:flex;gap:16px;align-items:center"><img src="img/logo.jpg" alt=""><div><b style="color:#fff;font-size:20px;font-family:Saira,sans-serif">NETPUNKT</b><p>Handyshop und Paketshop für GLS und DPD</p></div></div>
+  <div>Oswald-Redlich-Straße 36/7/Top 5, 1210 Wien<br>0699 126 37 530</div>
+  <div><a href="#top">Impressum</a> · <a href="#top">Datenschutz</a><p style="font-size:13px;color:#9a9a9a;margin-top:6px">Testseite, Impressum und Datenschutz folgen.</p></div>
+</div></footer>
+
+<script>
+{
+  const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  const H={1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:null,0:null};
+  const fmt=h=>String(h).padStart(2,'0')+':00';
+  const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  const order=[1,2,3,4,5,6,0];
+  document.getElementById('hours').innerHTML=order.map(i=>`<tr class="${i===d?'today':''}"><td>${days[i]}</td><td>${H[i]?fmt(H[i][0])+' bis '+fmt(H[i][1])+' Uhr':'geschlossen'}</td></tr>`).join('');
+  const t=H[d],o=document.getElementById('open'),s=o.querySelector('span');
+  if(t&&h>=t[0]&&h<t[1]){o.classList.add('on');s.textContent='Jetzt geöffnet bis '+fmt(t[1])+' Uhr'}
+  else{let n=d,k=0;if(t&&h<t[0]){k=0}else{do{n=(n+1)%7;k++}while(!H[n])}
+    s.textContent='Geschlossen, wir öffnen '+(k===0?'heute':k===1?'morgen':'am '+days[n])+' um '+fmt(H[n][0])+' Uhr'}
+  const f=document.getElementById('f'),err=document.getElementById('err'),ok=document.getElementById('ok');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();ok.classList.remove('show');
+    const n=document.getElementById('name').value.trim();
+    const c=document.getElementById('tel').value.trim();
+    if(!n||!c){err.textContent='Bitte gib deinen Namen und eine Telefonnummer oder E-Mail an.';return}
+    if(!document.getElementById('ds').checked){err.textContent='Bitte bestätige die Einwilligung.';return}
+    err.textContent='';
+    ok.textContent='Danke, '+n+'! Das ist eine Testseite, deine Anfrage wurde deshalb noch nicht verschickt. Auf der fertigen Seite landet sie direkt bei Netpunkt.';
+    ok.classList.add('show');
+  });
+}
+</script>
+</body>
+</html>
