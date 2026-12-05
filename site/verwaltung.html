@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141414">
+<title>Netpunkt Verwaltung</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#0e0e0e);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#141414,#f3f3f3);--soft:light-dark(#5c5c5c,#b5b5b5);--line:light-dark(#e0e0e0,#2e2e2e);--pk:#e6007e;--pk2:light-dark(#c4006b,#ff3aa0);--ye:#ffd200;--ok:light-dark(#0a7a3d,#4dd68c);--warn:light-dark(#9a5b00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+h1,h2,h3{font-family:Saira,Archivo,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:18px}
+p{margin:0}
+a{color:var(--pk2)}
+header{background:#141414;color:#fff;border-bottom:3px solid var(--pk);padding:max(8px,env(safe-area-inset-top,0px)) max(4vw,16px) 8px;position:sticky;top:0;z-index:5}
+header .w{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Saira,sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.logo img{width:36px;height:36px;border-radius:8px;background:#fff}
+.logo b{color:var(--pk)}
+header .who{font-size:14px;color:#cfcfcf}
+header button,header a.h{background:transparent;border:1px solid #555;color:#fff;border-radius:8px;min-height:40px;padding:0 12px;font:500 14px Archivo,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+main{max-width:980px;margin:0 auto;padding:24px max(4vw,16px) 80px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.narrow{max-width:420px;margin:6vh auto 0}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+label small{font-weight:400;color:var(--soft);font-size:13px}
+input,textarea,select{font:16px Archivo,sans-serif;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--pk);flex:none}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.p{background:var(--pk);border-color:var(--pk);color:#fff}
+.btn.d{color:#c62828;border-color:color-mix(in srgb,#c62828 40%,transparent)}
+.btn.sm{min-height:40px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.err{color:#c62828;font-weight:500;font-size:14px;min-height:1.2em}
+:root[data-theme=dark] .err{color:#ff6b6b}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;font:700 16px Archivo,sans-serif;color:var(--soft);padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:#141414;color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center}
+.item.off{opacity:.62}
+.thumb{width:72px;height:72px;border-radius:10px;background:color-mix(in srgb,var(--pk) 14%,var(--card));object-fit:cover;display:grid;place-items:center;font:800 22px Saira,sans-serif;color:var(--pk2)}
+.item h3{font-size:17px;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+.meta b{color:var(--ink)}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.st.on{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.st.aus{background:color-mix(in srgb,var(--soft) 18%,transparent);color:var(--soft)}
+.st.ab{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ic{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.ic:disabled{opacity:.35;cursor:default}
+.empty{text-align:center;color:var(--soft);padding:40px 16px}
+.ed{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:22px;align-items:start}
+.pv{position:sticky;top:84px}
+.pv .lbl{font-size:13px;color:var(--soft);margin-bottom:8px}
+.offer{position:relative;background:#fff;color:#141414;border:1px solid #e6e6e6;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.offer.hot{background:#141414;color:#fff;border-color:#141414}
+.offer p{color:#555}.offer.hot p{color:#cfcfcf}
+.offer .tag{position:absolute;top:14px;right:14px;background:var(--pk);color:#fff;font:700 14px Saira,sans-serif;padding:4px 12px;border-radius:999px}
+.offer.hot .tag{background:var(--ye);color:#141414}
+.offer img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.offer.foto .tag{top:26px;right:26px}
+.offer .pr{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.offer .pr b{font:800 36px/1 Saira,sans-serif;color:#c4006b}.offer.hot .pr b{color:var(--ye)}
+.offer .pr s{color:#777}.offer.hot .pr s{color:#aaa}
+.offer .until{font-size:13px}
+.foto-feld{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foto-feld img{width:84px;height:64px;object-fit:cover;border-radius:8px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.sheet[hidden]{display:none}
+.sheet .box{max-width:440px;width:100%;display:grid;gap:14px}
+.pw{font:700 22px ui-monospace,Menlo,monospace;background:var(--bg);border-radius:10px;padding:12px;text-align:center;letter-spacing:.04em;overflow-wrap:anywhere}
+.users .item{grid-template-columns:minmax(0,1fr) auto}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#141414;color:#fff;border-left:4px solid var(--pk);padding:12px 18px;border-radius:10px;z-index:30;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+@media(max-width:760px){.ed{grid-template-columns:minmax(0,1fr)}.pv{position:static}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row>:first-child{grid-column:1/-1}.row2{grid-template-columns:minmax(0,1fr)}
+.item{grid-template-columns:56px minmax(0,1fr)}.thumb{width:56px;height:56px}.item .acts{grid-column:1/-1;justify-content:flex-start}
+header .who{display:none}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/"><img src="img/logo.jpg" alt=""><span>NET<b>PUNKT</b></span></a>
+  <span class="who" id="who"></span>
+  <a class="h" href="/" target="_blank" rel="noopener">Seite ansehen</a>
+  <button type="button" id="btnPw" hidden>Passwort</button>
+  <button type="button" id="btnOut" hidden>Abmelden</button>
+</div></header>
+
+<main id="app">
+  <section id="vLogin" class="box narrow" hidden>
+    <h1>Anmelden</h1>
+    <p style="color:var(--soft);margin:6px 0 18px">Verwaltung der Netpunkt-Homepage</p>
+    <form id="fLogin">
+      <label>Benutzername<input id="lUser" autocomplete="username" autocapitalize="none" required></label>
+      <label>Passwort<input id="lPw" type="password" autocomplete="current-password" required></label>
+      <div class="err" id="lErr" role="alert"></div>
+      <button class="btn p" type="submit">Anmelden</button>
+    </form>
+  </section>
+
+  <section id="vPw" class="box narrow" hidden>
+    <h1>Passwort festlegen</h1>
+    <p id="pwInfo" style="color:var(--soft);margin:6px 0 18px">Bitte ein eigenes Passwort mit mindestens 10 Zeichen wählen.</p>
+    <form id="fPw">
+      <label>Bisheriges Passwort<input id="pAlt" type="password" autocomplete="current-password" required></label>
+      <label>Neues Passwort<input id="pNeu" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Neues Passwort wiederholen<input id="pNeu2" type="password" autocomplete="new-password" minlength="10" required></label>
+      <div class="err" id="pErr" role="alert"></div>
+      <div class="row2"><button class="btn" type="button" id="pCancel">Abbrechen</button><button class="btn p" type="submit">Speichern</button></div>
+    </form>
+  </section>
+
+  <section id="vMain" hidden>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tAng" aria-selected="true">Angebote</button>
+      <button type="button" role="tab" id="tUsr" aria-selected="false" hidden>Mitarbeiter</button>
+    </div>
+
+    <div id="pAng">
+      <div class="bar"><h1>Angebote</h1><button class="btn p" type="button" id="btnNeu">+ Neues Angebot</button></div>
+      <p style="color:var(--soft);margin:-6px 0 16px;font-size:14px">Die Reihenfolge hier ist die Reihenfolge auf der Homepage. Abgelaufene und ausgeblendete Angebote sieht nur ihr.</p>
+      <div class="list" id="list"></div>
+    </div>
+
+    <div id="pEd" hidden>
+      <div class="bar"><h1 id="edTitle">Neues Angebot</h1><button class="btn" type="button" id="edBack">Zurück</button></div>
+      <div class="ed">
+        <form id="fEd" class="box" novalidate>
+          <label>Titel<input id="eTitel" maxlength="80" required placeholder="z. B. Akkutausch für iPhone"></label>
+          <label>Beschreibung<textarea id="eText" maxlength="400" placeholder="Was ist im Angebot enthalten?"></textarea></label>
+          <div class="row">
+            <label>Preis in €<input id="ePreis" inputmode="decimal" placeholder="19,90"></label>
+            <label>Statt (alter Preis)<input id="eAlt" inputmode="decimal" placeholder="29,90"></label>
+            <label>Etikett<input id="eTag" maxlength="20" placeholder="−30 %"></label>
+          </div>
+          <div class="row2">
+            <label class="chk"><input type="checkbox" id="eAb">„ab“ vor den Preis</label>
+            <label class="chk"><input type="checkbox" id="eHot">Hervorheben (schwarze Karte)</label>
+          </div>
+          <div class="row2">
+            <label>Gültig bis <small>leer = unbegrenzt</small><input type="date" id="eBis"></label>
+            <label>Hinweis ohne Datum<input id="eHinweis" maxlength="60" placeholder="solange der Vorrat reicht"></label>
+          </div>
+          <div>
+            <label for="eFoto" style="margin-bottom:6px">Foto <small>optional, wird automatisch verkleinert</small></label>
+            <div class="foto-feld">
+              <img id="eFotoPv" alt="" hidden>
+              <input type="file" id="eFoto" accept="image/*" style="flex:1 1 200px">
+              <button class="btn sm d" type="button" id="eFotoX" hidden>Foto entfernen</button>
+            </div>
+          </div>
+          <label class="chk"><input type="checkbox" id="eAktiv" checked>Auf der Homepage anzeigen</label>
+          <div class="err" id="eErr" role="alert"></div>
+          <div class="row2"><button class="btn d" type="button" id="eDel" hidden>Löschen</button><button class="btn p" type="submit" id="eSave">Speichern</button></div>
+        </form>
+        <div class="pv"><p class="lbl">Vorschau auf der Homepage</p><div id="pv"></div></div>
+      </div>
+    </div>
+
+    <div id="pUsr" hidden>
+      <div class="bar"><h1>Mitarbeiter</h1></div>
+      <div class="box" style="margin-bottom:16px">
+        <h2 style="margin-bottom:12px">Neuen Zugang anlegen</h2>
+        <form id="fUsr">
+          <div class="row2">
+            <label>Name<input id="uName" maxlength="60" placeholder="z. B. Ali"></label>
+            <label>Benutzername<input id="uUser" maxlength="30" autocapitalize="none" placeholder="ali" required></label>
+          </div>
+          <div class="err" id="uErr" role="alert"></div>
+          <button class="btn p" type="submit">Zugang anlegen</button>
+        </form>
+      </div>
+      <div class="list users" id="ulist"></div>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <h2 id="shT"></h2><div id="shB"></div>
+  <div class="row2" id="shA"></div>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const euro = c => c == null ? '' : (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100)) + ' €';
+  const eingabe = c => c == null ? '' : (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100));
+  const datumAT = d => d ? d.split('-').reverse().join('.') : '';
+  let me = null, angebote = [], edit = null, bildNeu = null, bildEntfernen = false;
+
+  async function call(url, opt = {}) {
+    const r = await fetch(url, { method: opt.method || 'GET', headers: opt.body ? { 'Content-Type': 'application/json' } : {}, body: opt.body ? JSON.stringify(opt.body) : undefined, credentials: 'same-origin' });
+    let d = {}; try { d = await r.json(); } catch {}
+    if (!r.ok) throw Object.assign(new Error(d.error || 'Fehler ' + r.status), { status: r.status });
+    return d;
+  }
+  let tt; const toast = t => { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, 2600); };
+  function sheet(title, html, actions) {
+    $('shT').textContent = title; $('shB').innerHTML = html; $('shA').innerHTML = '';
+    actions.forEach(([label, cls, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = label; b.onclick = async () => { if (fn) await fn(); $('sheet').hidden = true; }; $('shA').append(b); });
+    $('sheet').hidden = false; $('shA').lastChild?.focus();
+  }
+  function show(v) { ['vLogin', 'vPw', 'vMain'].forEach(x => $(x).hidden = x !== v); $('btnOut').hidden = $('btnPw').hidden = !me; $('who').textContent = me ? 'Angemeldet: ' + me.display : ''; }
+
+  async function start() {
+    try { me = (await call('/api/me')).user; } catch { me = null; }
+    if (!me) return show('vLogin');
+    if (me.mustChange) { $('pwInfo').textContent = 'Willkommen! Bitte zuerst ein eigenes Passwort mit mindestens 10 Zeichen festlegen.'; $('pCancel').hidden = true; return show('vPw'); }
+    $('tUsr').hidden = !me.admin; show('vMain'); tab('ang'); laden();
+  }
+
+  $('fLogin').addEventListener('submit', async e => {
+    e.preventDefault(); $('lErr').textContent = '';
+    try { me = (await call('/api/login', { method: 'POST', body: { username: $('lUser').value, password: $('lPw').value } })).user; $('lPw').value = ''; start(); }
+    catch (x) { $('lErr').textContent = x.message; }
+  });
+  $('btnOut').onclick = async () => { try { await call('/api/logout', { method: 'POST', body: {} }); } catch {} me = null; show('vLogin'); };
+  $('btnPw').onclick = () => { $('pwInfo').textContent = 'Neues Passwort mit mindestens 10 Zeichen.'; $('pCancel').hidden = false; show('vPw'); };
+  $('pCancel').onclick = () => start();
+  $('fPw').addEventListener('submit', async e => {
+    e.preventDefault(); $('pErr').textContent = '';
+    if ($('pNeu').value !== $('pNeu2').value) return $('pErr').textContent = 'Die beiden neuen Passwörter stimmen nicht überein.';
+    try { await call('/api/passwort', { method: 'POST', body: { alt: $('pAlt').value, neu: $('pNeu').value } }); ['pAlt', 'pNeu', 'pNeu2'].forEach(i => $(i).value = ''); toast('Passwort gespeichert'); start(); }
+    catch (x) { $('pErr').textContent = x.message; }
+  });
+
+  function tab(t) {
+    $('tAng').setAttribute('aria-selected', t === 'ang'); $('tUsr').setAttribute('aria-selected', t === 'usr');
+    $('pAng').hidden = t !== 'ang'; $('pEd').hidden = true; $('pUsr').hidden = t !== 'usr';
+    if (t === 'usr') ladeBenutzer();
+  }
+  $('tAng').onclick = () => tab('ang'); $('tUsr').onclick = () => tab('usr');
+
+  // ---------- Angebote ----------
+  async function laden() {
+    try { angebote = (await call('/api/verwaltung/angebote')).angebote; liste(); }
+    catch (x) { if (x.status === 401) { me = null; show('vLogin'); } else $('list').innerHTML = `<p class="empty">${esc(x.message)}</p>`; }
+  }
+  function liste() {
+    if (!angebote.length) { $('list').innerHTML = '<div class="empty box"><p>Noch keine Angebote. Auf der Homepage ist der Bereich ausgeblendet.</p></div>'; return; }
+    $('list').innerHTML = angebote.map((a, i) => {
+      const st = !a.aktiv ? '<span class="st aus">Ausgeblendet</span>' : a.abgelaufen ? '<span class="st ab">Abgelaufen</span>' : '<span class="st on">Online</span>';
+      const preis = a.preis != null ? `<b>${a.preisAb ? 'ab ' : ''}${esc(euro(a.preis))}</b>` : '';
+      return `<div class="item${a.aktiv && !a.abgelaufen ? '' : ' off'}" data-id="${a.id}">
+        ${a.bild ? `<img class="thumb" src="${esc(a.bild)}" alt="">` : `<div class="thumb">${esc((a.titel[0] || '?').toUpperCase())}</div>`}
+        <div><h3>${esc(a.titel)}</h3><div class="meta">${st}${preis}<span>${a.gueltigBis ? 'bis ' + esc(datumAT(a.gueltigBis)) : esc(a.hinweis || 'unbegrenzt')}</span>${a.geaendertVon === 'Muster' ? '<span>Musterangebot</span>' : ''}</div></div>
+        <div class="acts">
+          <button class="ic" type="button" data-a="up" aria-label="Nach oben" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button class="ic" type="button" data-a="down" aria-label="Nach unten" ${i === angebote.length - 1 ? 'disabled' : ''}>↓</button>
+          <button class="btn sm" type="button" data-a="toggle">${a.aktiv ? 'Ausblenden' : 'Anzeigen'}</button>
+          <button class="btn sm p" type="button" data-a="edit">Bearbeiten</button>
+        </div></div>`;
+    }).join('');
+  }
+  $('list').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const id = +b.closest('.item').dataset.id, i = angebote.findIndex(a => a.id === id), a = angebote[i];
+    if (b.dataset.a === 'edit') return oeffnen(a);
+    try {
+      if (b.dataset.a === 'toggle') { await call('/api/verwaltung/angebote/' + id, { method: 'PUT', body: { ...felderVon(a), aktiv: !a.aktiv } }); toast(a.aktiv ? 'Ausgeblendet' : 'Wird angezeigt'); }
+      else { const j = b.dataset.a === 'up' ? i - 1 : i + 1; [angebote[i], angebote[j]] = [angebote[j], angebote[i]]; liste(); await call('/api/verwaltung/reihenfolge', { method: 'POST', body: { ids: angebote.map(x => x.id) } }); }
+      laden();
+    } catch (x) { toast(x.message); laden(); }
+  });
+  const felderVon = a => ({ titel: a.titel, text: a.text, etikett: a.etikett, preis: eingabe(a.preis), preisAlt: eingabe(a.preisAlt), preisAb: a.preisAb, hervorheben: a.hervorheben, gueltigBis: a.gueltigBis || '', hinweis: a.hinweis, aktiv: a.aktiv });
+
+  function oeffnen(a) {
+    edit = a || null; bildNeu = null; bildEntfernen = false;
+    $('edTitle').textContent = a ? 'Angebot bearbeiten' : 'Neues Angebot';
+    const f = a ? felderVon(a) : { titel: '', text: '', etikett: '', preis: '', preisAlt: '', preisAb: false, hervorheben: false, gueltigBis: '', hinweis: '', aktiv: true };
+    $('eTitel').value = f.titel; $('eText').value = f.text; $('eTag').value = f.etikett; $('ePreis').value = f.preis; $('eAlt').value = f.preisAlt;
+    $('eAb').checked = f.preisAb; $('eHot').checked = f.hervorheben; $('eBis').value = f.gueltigBis; $('eHinweis').value = f.hinweis; $('eAktiv').checked = f.aktiv;
+    $('eFoto').value = ''; $('eDel').hidden = !a; $('eErr').textContent = '';
+    fotoAnzeige(a?.bild || null);
+    $('pAng').hidden = true; $('pEd').hidden = false; scrollTo(0, 0); $('eTitel').focus(); vorschau();
+  }
+  function fotoAnzeige(src) { $('eFotoPv').hidden = !src; if (src) $('eFotoPv').src = src; $('eFotoX').hidden = !src; }
+  const zurueck = () => { $('pEd').hidden = true; $('pAng').hidden = false; laden(); };
+  $('btnNeu').onclick = () => oeffnen(null);
+  $('edBack').onclick = zurueck;
+
+  function preisCent(v) { const s = String(v).trim().replace(/\s|€/g, '').replace(',', '.'); return s && /^\d+(\.\d{1,2})?$/.test(s) ? Math.round(parseFloat(s) * 100) : null; }
+  function vorschau() {
+    const p = preisCent($('ePreis').value), alt = preisCent($('eAlt').value), bis = $('eBis').value, hin = $('eHinweis').value.trim();
+    const img = $('eFotoPv').hidden ? '' : `<img src="${esc($('eFotoPv').src)}" alt="">`;
+    const g = bis ? 'gültig bis ' + datumAT(bis) : hin;
+    $('pv').innerHTML = `<article class="offer${$('eHot').checked ? ' hot' : ''}${img ? ' foto' : ''}">
+      ${$('eTag').value.trim() ? `<span class="tag">${esc($('eTag').value.trim())}</span>` : ''}${img}
+      <h3>${esc($('eTitel').value.trim() || 'Titel des Angebots')}</h3>${$('eText').value.trim() ? `<p>${esc($('eText').value.trim())}</p>` : ''}
+      ${p != null ? `<div class="pr">${$('eAb').checked ? '<span>ab</span>' : ''}${alt != null ? `<s>${esc(euro(alt))}</s>` : ''}<b>${esc(euro(p))}</b></div>` : ''}
+      ${g ? `<p class="until">${esc(g)}</p>` : ''}</article>`;
+  }
+  $('fEd').addEventListener('input', vorschau);
+
+  // Foto im Browser auf höchstens 1200 px verkleinern und als JPEG senden
+  $('eFoto').addEventListener('change', async () => {
+    const file = $('eFoto').files[0]; if (!file) return;
+    $('eErr').textContent = '';
+    try {
+      const url = URL.createObjectURL(file);
+      const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Dieses Bild kann der Browser nicht öffnen. Bitte JPG oder PNG wählen.')); i.src = url; });
+      const k = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      bildNeu = c.toDataURL('image/jpeg', 0.82); bildEntfernen = false; fotoAnzeige(bildNeu); vorschau();
+    } catch (x) { $('eErr').textContent = x.message; $('eFoto').value = ''; }
+  });
+  $('eFotoX').onclick = () => { bildNeu = null; bildEntfernen = true; $('eFoto').value = ''; fotoAnzeige(null); vorschau(); };
+
+  $('fEd').addEventListener('submit', async e => {
+    e.preventDefault(); $('eErr').textContent = '';
+    if (!$('eTitel').value.trim()) { $('eErr').textContent = 'Bitte einen Titel eingeben.'; return $('eTitel').focus(); }
+    const body = { titel: $('eTitel').value, text: $('eText').value, etikett: $('eTag').value, preis: $('ePreis').value, preisAlt: $('eAlt').value, preisAb: $('eAb').checked,
+      hervorheben: $('eHot').checked, gueltigBis: $('eBis').value, hinweis: $('eHinweis').value, aktiv: $('eAktiv').checked, bildNeu, bildEntfernen };
+    $('eSave').disabled = true;
+    try { await call('/api/verwaltung/angebote' + (edit ? '/' + edit.id : ''), { method: edit ? 'PUT' : 'POST', body }); toast('Gespeichert, die Homepage ist aktualisiert'); zurueck(); }
+    catch (x) { $('eErr').textContent = x.message; }
+    finally { $('eSave').disabled = false; }
+  });
+  $('eDel').onclick = () => sheet('Angebot löschen?', `<p>„${esc(edit.titel)}“ wird endgültig gelöscht. Zum vorübergehenden Entfernen lieber „Ausblenden“ verwenden.</p>`,
+    [['Abbrechen', '', null], ['Löschen', 'd', async () => { try { await call('/api/verwaltung/angebote/' + edit.id, { method: 'DELETE', body: {} }); toast('Gelöscht'); zurueck(); } catch (x) { toast(x.message); } }]]);
+
+  // ---------- Mitarbeiter ----------
+  async function ladeBenutzer() {
+    try {
+      const l = (await call('/api/verwaltung/benutzer')).benutzer;
+      $('ulist').innerHTML = l.map(b => `<div class="item${b.disabled ? ' off' : ''}" data-id="${b.id}" data-user="${esc(b.username)}">
+        <div><h3>${esc(b.display)}</h3><div class="meta"><span>${esc(b.username)}</span>${b.admin ? '<span class="st on">Admin</span>' : ''}${b.disabled ? '<span class="st aus">Gesperrt</span>' : ''}${b.mustChange ? '<span>Erst-Passwort noch aktiv</span>' : ''}<span>${b.lastLogin ? 'zuletzt ' + new Date(b.lastLogin).toLocaleDateString('de-AT') : 'noch nie angemeldet'}</span></div></div>
+        <div class="acts">${b.id === me.id ? '' : `<button class="btn sm" type="button" data-a="pw">Neues Passwort</button><button class="btn sm ${b.disabled ? '' : 'd'}" type="button" data-a="${b.disabled ? 'entsperren' : 'sperren'}">${b.disabled ? 'Entsperren' : 'Sperren'}</button>`}</div></div>`).join('');
+    } catch (x) { $('ulist').innerHTML = `<p class="empty">${esc(x.message)}</p>`; }
+  }
+  const zeigePw = d => sheet('Zugangsdaten', `<p style="margin-bottom:10px">Benutzer <b>${esc(d.username)}</b>, Erst-Passwort (wird nur jetzt angezeigt, beim ersten Anmelden muss ein eigenes gewählt werden):</p><div class="pw">${esc(d.passwort)}</div>`,
+    [['Kopieren', '', async () => { try { await navigator.clipboard.writeText(`Benutzer: ${d.username}\nPasswort: ${d.passwort}\nAnmelden: ${location.origin}/verwaltung`); toast('Kopiert'); } catch { toast('Kopieren nicht möglich, bitte abschreiben'); } }], ['Fertig', 'p', null]]);
+  $('fUsr').addEventListener('submit', async e => {
+    e.preventDefault(); $('uErr').textContent = '';
+    try { const d = await call('/api/verwaltung/benutzer', { method: 'POST', body: { display: $('uName').value, username: $('uUser').value } }); $('uName').value = $('uUser').value = ''; zeigePw(d); ladeBenutzer(); }
+    catch (x) { $('uErr').textContent = x.message; }
+  });
+  $('ulist').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const it = b.closest('.item'), id = it.dataset.id;
+    try {
+      if (b.dataset.a === 'pw') zeigePw(await call(`/api/verwaltung/benutzer/${id}/passwort`, { method: 'POST', body: {} }));
+      else { await call(`/api/verwaltung/benutzer/${id}/${b.dataset.a}`, { method: 'POST', body: {} }); toast(b.dataset.a === 'sperren' ? 'Gesperrt' : 'Entsperrt'); }
+      ladeBenutzer();
+    } catch (x) { toast(x.message); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('sheet').hidden = true; });
+
+  start();
+}
+</script>
+</body>
+</html>

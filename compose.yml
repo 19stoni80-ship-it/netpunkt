@@ -3,9 +3,14 @@ services:
     build: .
     container_name: netpunkt
     restart: unless-stopped
+    volumes:
+      - netpunkt-data:/data   # Datenbank (Angebote, Zugänge) und hochgeladene Fotos – nie löschen
     networks:
       - web
     # Keine ports: – der Zugriff läuft ausschließlich über den Caddy-Container (Netzwerk "web").
+
+volumes:
+  netpunkt-data:
 
 networks:
   web:

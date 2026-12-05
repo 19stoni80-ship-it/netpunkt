@@ -2,7 +2,7 @@
 
 Homepage für Netpunkt Handyshop, Oswald-Redlich-Straße 36, 1210 Wien: Reparatur, Passfoto, Zubehör, An- und Verkauf, Entsperren sowie Paketshop für GLS und DPD.
 
-Statische Seite (`site/`) in einem nginx-Container `netpunkt` im Docker-Netz `web` hinter Caddy, auf demselben Server wie die Tonisteiner Spiele.
+Seite (`site/`) mit kleiner Angebots-Verwaltung: Node-Server ohne Abhängigkeiten (`site/_server/server.js`), SQLite und Fotos im Volume `netpunkt-data`, Container `netpunkt` im Docker-Netz `web` hinter Caddy, auf demselben Server wie die Tonisteiner Spiele.
 
 Adresse: **https://netpunkt.tonisteiner.com** (Domain in `deploy.ps1`, `setup-autodeploy.ps1` und `deploy/caddy-add.sh` änderbar).
 
@@ -11,7 +11,10 @@ Adresse: **https://netpunkt.tonisteiner.com** (Domain in `deploy.ps1`, `setup-au
 | Datei | Zweck |
 |---|---|
 | `site/index.html`, `site/img/` | Die Seite mit Bildern |
-| `Dockerfile`, `compose.yml` | nginx-Container `netpunkt` im Netz `web` |
+| `site/_server/server.js` | Liefert die Seite aus, setzt die Angebote in `index.html` ein, API für die Verwaltung |
+| `site/verwaltung.html` | Verwaltung unter `/verwaltung`: Angebote, Fotos, Mitarbeiter-Zugänge |
+| `Dockerfile`, `compose.yml` | Node-Container `netpunkt` im Netz `web`, Volume `netpunkt-data` |
+| `Erstpasswort-anzeigen.cmd` | Zeigt das Erst-Passwort des Admins (bis zum ersten Login) |
 | `Seite-hochladen.cmd` / `deploy.ps1` | Manueller Deploy vom eigenen Rechner (Doppelklick) |
 | `Autodeploy-einrichten.cmd` / `setup-autodeploy.ps1` | Einmalige Einrichtung des automatischen Deploys (Windows) |
 | `deploy/server-deploy.sh` | Empfangsskript am Server (`/opt/apps/netpunkt/`) |
@@ -23,6 +26,16 @@ Adresse: **https://netpunkt.tonisteiner.com** (Domain in `deploy.ps1`, `setup-au
 1. DNS: `netpunkt.tonisteiner.com` auf den Server zeigen lassen (wie `erben.tonisteiner.com` und `spiele.tonisteiner.com`).
 2. Repository auf den Rechner holen und `Seite-hochladen.cmd` doppelklicken.
    Voraussetzung: der SSH-Zugang `tonisteiner` aus Die Erben funktioniert.
+
+## Angebote verwalten
+
+`https://netpunkt.tonisteiner.com/verwaltung` – Admin `thomas`. Das Erst-Passwort zeigt `Erstpasswort-anzeigen.cmd` (bzw. `deploy.ps1`) nach dem ersten Start an; beim ersten Login wird ein eigenes Passwort festgelegt.
+
+- Angebote anlegen, bearbeiten, ausblenden, sortieren, löschen; Foto vom Handy wird im Browser auf 1200 px verkleinert.
+- Abgelaufene Angebote (Gültig-bis-Datum, Zeitzone Wien) verschwinden automatisch von der Homepage.
+- Gibt es kein sichtbares Angebot, verschwindet der Bereich samt Menüpunkt.
+- Der Admin legt unter „Mitarbeiter“ weitere Zugänge an, setzt Passwörter zurück oder sperrt Zugänge.
+- Das Volume `netpunkt-data` enthält alle Angebote, Zugänge und Fotos – nie löschen.
 
 ## Automatischer Deploy (optional)
 

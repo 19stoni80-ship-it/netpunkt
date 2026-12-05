@@ -123,6 +123,8 @@ footer img{width:84px;border-radius:10px;background:#fff}
 .pr s{font-size:18px;color:var(--soft)}
 .pr .ab{font-size:18px;font-weight:700}
 .until{font-size:13px}
+.ofoto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--panel)}
+.offer.foto .tag{top:28px;right:28px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .burger{display:none;width:48px;height:48px;border:0;background:transparent;cursor:pointer;padding:12px;flex-direction:column;justify-content:space-between}
 .burger span{display:block;height:3px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
 .burger[aria-expanded=true] span:nth-child(1){transform:translateY(9.5px) rotate(45deg)}
@@ -147,7 +149,7 @@ footer{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .card{padding:18px}.price{font-size:64px}.price small{display:block;font-size:20px;margin-top:6px}
 .step{padding:14px}
 table{font-size:16px}
-footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.btns .btn{flex:1 1 auto}.hero{min-height:400px}.hero img{object-position:22% 30%}}
+footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.btns .btn{flex:1 1 auto}.hero{min-height:400px}.hero .in{padding-top:28px}.hero img{object-position:22% 30%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -199,9 +201,10 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
   <span>Passfotos ab 14,90 €</span><span>Paketshop GLS und DPD</span><span>Tel. 0699 126 37 530</span>
 </div></div>
 
-<!-- ANGEBOTE: Zum Ändern einfach Titel, Text, Preise und Datum in den drei Karten anpassen. Karte löschen = Angebot weg. -->
+<!-- Angebote: werden vom Server aus der Verwaltung (/verwaltung) eingesetzt. Die Karten unten sind nur der Platzhalter. -->
+<!--ANGEBOTE-START-->
 <section class="band ang" id="angebote"><div class="wrap">
-  <div class="ah"><h2>Aktuelle <span class="pk">Angebote</span></h2><p class="note">Musterangebote für die Testseite</p></div>
+  <div class="ah"><h2>Aktuelle <span class="pk">Angebote</span></h2><!--MUSTER--><p class="note">Musterangebote für die Testseite</p><!--/MUSTER--></div>
   <div class="offers">
     <article class="offer">
       <span class="tag">−30 %</span>
@@ -227,8 +230,9 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
       <div class="pr"><s>249 €</s><b>199 €</b></div>
       <p class="until">solange der Vorrat reicht</p>
     </article>
-  </div>
+  </div><!--OFFERS-ENDE-->
 </div></section>
+<!--ANGEBOTE-ENDE-->
 
 <section class="band" id="leistungen"><div class="wrap">
   <h2>Alles rund ums Handy, <span class="pk">an einem Ort</span></h2>

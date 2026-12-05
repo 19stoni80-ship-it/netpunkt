@@ -24,7 +24,7 @@ scp "$Here\Dockerfile" "$Here\compose.yml" "$Here\deploy\caddy-add.sh" "$Here\de
 Check 'Dockerfile, compose.yml und Skripte kopieren'
 ssh $HostAlias "rm -rf $Remote/site.neu"
 scp -r "$Here\site" "${HostAlias}:$Remote/site.neu"
-Check 'Seite kopieren'
+Check 'Seite und Verwaltung kopieren'
 ssh $HostAlias "rm -rf $Remote/site && mv $Remote/site.neu $Remote/site && sed -i 's/\r$//' $Remote/caddy-add.sh $Remote/server-deploy.sh && chmod 755 $Remote/caddy-add.sh $Remote/server-deploy.sh"
 Check 'Dateien übernehmen'
 
@@ -39,5 +39,7 @@ Check 'Caddy-Eintrag'
 Step 'Schritt 5: Prüfen'
 Start-Sleep -Seconds 5
 curl.exe -sI "https://$Domain" | Select-Object -First 5
-Write-Host "`nFertig. Die Seite liegt unter https://$Domain" -ForegroundColor Green
+Step 'Schritt 6: Erst-Passwort für die Verwaltung (nur beim allerersten Start vorhanden)'
+ssh $HostAlias "docker exec netpunkt cat /data/admin-erstpasswort.txt 2>/dev/null || echo 'Kein Erst-Passwort mehr vorhanden - der Admin hat schon ein eigenes Passwort.'"
+Write-Host "`nFertig. Die Seite liegt unter https://$Domain - Verwaltung: https://$Domain/verwaltung" -ForegroundColor Green
 Read-Host 'Enter zum Beenden'
