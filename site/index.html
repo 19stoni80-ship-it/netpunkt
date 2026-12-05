@@ -105,6 +105,25 @@ footer{background:var(--blk);color:#cfcfcf;border-top:3px solid var(--pk)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start}
 footer a{color:#fff}
 footer img{width:84px;border-radius:10px;background:#fff}
+.ang{background:var(--panel)}
+.ah{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.offer{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.offer.hot{background:var(--blk);color:#fff;border-color:var(--blk)}
+:root[data-theme=dark] .offer.hot{background:#000}
+.offer p{color:var(--soft)}
+.offer.hot p{color:#cfcfcf}
+.tag{position:absolute;top:16px;right:16px;background:var(--pk);color:#fff;font:700 15px Saira,sans-serif;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.offer.hot .tag{background:var(--ye);color:#141414}
+.oi{width:84px;height:84px;border-radius:14px;background:color-mix(in srgb,var(--pk) 12%,transparent);display:grid;place-items:center}
+.offer.hot .oi{background:rgba(255,255,255,.08)}
+.oi svg{width:64px;height:64px}
+.pr{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:8px;white-space:nowrap}
+.pr b{font:800 clamp(34px,3.6vw,44px)/1 Saira,sans-serif;color:var(--pk2)}
+.offer.hot .pr b{color:var(--ye)}
+.pr s{font-size:18px;color:var(--soft)}
+.pr .ab{font-size:18px;font-weight:700}
+.until{font-size:13px}
 .burger{display:none;width:48px;height:48px;border:0;background:transparent;cursor:pointer;padding:12px;flex-direction:column;justify-content:space-between}
 .burger span{display:block;height:3px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
 .burger[aria-expanded=true] span:nth-child(1){transform:translateY(9.5px) rotate(45deg)}
@@ -115,10 +134,10 @@ footer img{width:84px;border-radius:10px;background:#fff}
 .menu a{text-decoration:none;font-weight:500;font-size:18px;padding:14px 4px;border-top:1px solid #333}
 .menu a:active{color:var(--pk)}
 .mbar{display:none}
-@media(min-width:601px) and (max-width:1024px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:420px}.band{padding-inline:max(4vw,24px)}}
+@media(min-width:601px) and (max-width:1024px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offers .offer:last-child{grid-column:1/-1}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:420px}.band{padding-inline:max(4vw,24px)}}
 @media(max-width:1024px){nav a.l{display:none}.burger{display:flex}}
 @media(max-width:860px){.hero .g,.pak .g,.rep .g,.info .g,.pf .g{grid-template-columns:minmax(0,1fr)}.pf img{max-height:440px}}
-@media(max-width:600px){nav .cta{display:none}.logo img{width:36px;height:36px}.logo span{font-size:19px}
+@media(max-width:600px){.offers{grid-template-columns:minmax(0,1fr);gap:14px}.offer{padding:18px}nav .cta{display:none}.logo img{width:36px;height:36px}.logo span{font-size:19px}
 .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blk);border-top:3px solid var(--pk);padding-bottom:env(safe-area-inset-bottom,0px)}
 .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
 .mbar a.hl{background:var(--pk)}
@@ -137,6 +156,7 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><img src="img/logo.jpg" alt="Netpunkt Logo"><span>NET<b>PUNKT</b></span></a>
+  <a class="l" href="#angebote">Angebote</a>
   <a class="l" href="#leistungen">Leistungen</a>
   <a class="l" href="#passfoto">Passfoto</a>
   <a class="l" href="#paketshop">Paketshop</a>
@@ -145,6 +165,7 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
 </div>
 <div class="menu" id="menu" hidden>
+  <a href="#angebote">Angebote</a>
   <a href="#leistungen">Leistungen</a>
   <a href="#passfoto">Passfoto</a>
   <a href="#paketshop">Paketshop GLS und DPD</a>
@@ -178,6 +199,37 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
 <div class="strip"><div class="wrap">
   <span>Passfotos ab 14,90 €</span><span>Paketshop GLS und DPD</span><span>Tel. 0699 126 37 530</span>
 </div></div>
+
+<!-- ANGEBOTE: Zum Ändern einfach Titel, Text, Preise und Datum in den drei Karten anpassen. Karte löschen = Angebot weg. -->
+<section class="band ang" id="angebote"><div class="wrap">
+  <div class="ah"><h2>Aktuelle <span class="pk">Angebote</span></h2><p class="note">Musterangebote für die Testseite</p></div>
+  <div class="offers">
+    <article class="offer">
+      <span class="tag">−30 %</span>
+      <div class="oi"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="22" y="6" width="36" height="68" rx="8" fill="#141414"/><rect x="26" y="12" width="28" height="56" rx="4" fill="#e6007e" opacity=".85"/><path d="M18 14l44 52" stroke="#ffd200" stroke-width="4"/><rect x="16" y="4" width="48" height="72" rx="10" fill="none" stroke="#ffd200" stroke-width="3" stroke-dasharray="6 5"/></svg></div>
+      <h3>Schutz-Set: Hülle und Panzerglas</h3>
+      <p>Passende Hülle und Panzerglas für dein Smartphone, Panzerglas direkt im Geschäft aufgeklebt.</p>
+      <div class="pr"><s>29,90 €</s><b>19,90 €</b></div>
+      <p class="until">gültig bis 31.12.2026</p>
+    </article>
+    <article class="offer hot">
+      <span class="tag">Aktion</span>
+      <div class="oi"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="24" width="44" height="32" rx="6" fill="none" stroke="#fff" stroke-width="4"/><rect x="60" y="34" width="6" height="12" rx="2" fill="#fff"/><rect x="22" y="30" width="30" height="20" rx="3" fill="#ffd200"/><path d="M36 30l-6 11h8l-5 9" stroke="#141414" stroke-width="3" fill="none"/></svg></div>
+      <h3>Akkutausch für iPhone</h3>
+      <p>Neuer Akku für iPhone 11 bis iPhone 14, meist in rund einer Stunde erledigt.</p>
+      <div class="pr"><span class="ab">ab</span><b>59 €</b></div>
+      <p class="until">gültig bis 31.12.2026</p>
+    </article>
+    <article class="offer">
+      <span class="tag">Gebraucht</span>
+      <div class="oi"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="22" y="6" width="36" height="68" rx="8" fill="#141414"/><rect x="26" y="12" width="28" height="56" rx="4" fill="#f3f3f3"/><circle cx="56" cy="58" r="14" fill="#e6007e"/><path d="M49 58l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+      <h3>Geprüftes Smartphone</h3>
+      <p>Samsung Galaxy A54, 128 GB, sehr guter Zustand, mit 12 Monaten Gewährleistung.</p>
+      <div class="pr"><s>249 €</s><b>199 €</b></div>
+      <p class="until">solange der Vorrat reicht</p>
+    </article>
+  </div>
+</div></section>
 
 <section class="band" id="leistungen"><div class="wrap">
   <h2>Alles rund ums Handy, <span class="pk">an einem Ort</span></h2>
