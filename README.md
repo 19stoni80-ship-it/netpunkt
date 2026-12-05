@@ -1,11 +1,49 @@
 # Netpunkt Homepage
 
-Testseite für Netpunkt Handyshop, Oswald-Redlich-Straße 36, 1210 Wien: Reparatur, Passfoto, Zubehör, An- und Verkauf, Entsperren sowie Paketshop für GLS und DPD.
+Homepage für Netpunkt Handyshop, Oswald-Redlich-Straße 36, 1210 Wien: Reparatur, Passfoto, Zubehör, An- und Verkauf, Entsperren sowie Paketshop für GLS und DPD.
 
-Eine einzelne statische Seite ohne Build-Schritt: `index.html` im Browser öffnen.
+Statische Seite (`site/`) in einem nginx-Container `netpunkt` im Docker-Netz `web` hinter Caddy, auf demselben Server wie die Tonisteiner Spiele.
+
+Adresse: **https://netpunkt.tonisteiner.com** (Domain in `deploy.ps1`, `setup-autodeploy.ps1` und `deploy/caddy-add.sh` änderbar).
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `site/index.html`, `site/img/` | Die Seite mit Bildern |
+| `Dockerfile`, `compose.yml` | nginx-Container `netpunkt` im Netz `web` |
+| `Seite-hochladen.cmd` / `deploy.ps1` | Manueller Deploy vom eigenen Rechner (Doppelklick) |
+| `Autodeploy-einrichten.cmd` / `setup-autodeploy.ps1` | Einmalige Einrichtung des automatischen Deploys (Windows) |
+| `deploy/server-deploy.sh` | Empfangsskript am Server (`/opt/apps/netpunkt/`) |
+| `deploy/caddy-add.sh` | Trägt die Domain einmalig in `/opt/caddy/conf/Caddyfile` ein |
+| `.github/workflows/deploy.yml` | Automatischer Deploy bei jedem Push auf `main` (erst nach der Einrichtung aktiv) |
+
+## Erstes Hochladen
+
+1. DNS: `netpunkt.tonisteiner.com` auf den Server zeigen lassen (wie `erben.tonisteiner.com` und `spiele.tonisteiner.com`).
+2. Repository auf den Rechner holen und `Seite-hochladen.cmd` doppelklicken.
+   Voraussetzung: der SSH-Zugang `tonisteiner` aus Die Erben funktioniert.
+
+## Automatischer Deploy (optional)
+
+1. `Autodeploy-einrichten.cmd` doppelklicken. Es erstellt einen eigenen Schlüssel `netpunkt-deploy`, der am Server nur `/opt/apps/netpunkt/server-deploy.sh` ausführen darf.
+2. Die drei Werte, die das Skript in die Zwischenablage legt, unter
+   **Settings → Secrets and variables → Actions → New repository secret** speichern:
+   `NETPUNKT_DEPLOY_KEY`, `NETPUNKT_KNOWN_HOSTS`, `NETPUNKT_DEPLOY_HOST`.
+
+Bis die Secrets gesetzt sind, läuft der Workflow durch, ohne etwas zu tun.
+Nicht den Schlüssel von Die Erben oder Abo-Sale verwenden.
+
+## Geheimnisse
+
+Keine Schlüssel, Passwörter oder Server-Adressen ins Repository – es ist öffentlich.
 
 ## Noch offen
 
 - Reparatur-Anfrageformular an einen Versanddienst anbinden (verschickt im Test nichts)
-- Impressum und Datenschutzerklärung
-- Domain und Hosting
+- Impressum und Datenschutzerklärung (in Österreich Pflicht vor dem echten Start)
+- `<meta name="robots" content="noindex">` in `site/index.html` entfernen, sobald die Seite offiziell ist
+
+## Sperren des Deploy-Zugangs
+
+Am Server in `~/.ssh/authorized_keys` die Zeile mit `netpunkt-deploy` löschen.
