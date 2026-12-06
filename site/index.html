@@ -42,6 +42,8 @@ nav a.l:hover{color:var(--pk)}
 .btn.p{background:var(--pk);color:#fff}
 .btn.s{border-color:#fff;color:#fff}
 .btn:hover{filter:brightness(1.1)}
+.btn.wa{background:#25d366;color:#0b2e17;gap:8px}
+.btn.wa svg{width:22px;height:22px;flex:none}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
 .hero{position:relative;background:var(--blk);color:#fff;min-height:clamp(320px,36vw,440px);display:grid;align-items:end;padding:0}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%}
@@ -150,9 +152,10 @@ footer a.login svg{width:18px;height:18px}
 @media(max-width:1024px){nav a.l{display:none}.burger{display:flex}}
 @media(max-width:860px){.hero .g,.pak .g,.rep .g,.info .g,.pf .g{grid-template-columns:minmax(0,1fr)}.pf img{max-height:440px}}
 @media(max-width:600px){.offers{grid-template-columns:minmax(0,1fr);gap:14px}.offer{padding:18px}nav .cta{display:none}.logo img{width:36px;height:36px}.logo span{font-size:19px}
-.mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blk);border-top:3px solid var(--pk);padding-bottom:env(safe-area-inset-bottom,0px)}
+.mbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--blk);border-top:3px solid var(--pk);padding-bottom:env(safe-area-inset-bottom,0px)}
 .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
 .mbar a.hl{background:var(--pk)}
+.mbar a.wa{color:#5ff08f}
 .mbar svg{width:22px;height:22px}
 footer{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .hero h1{font-size:30px}.hero p{font-size:16px}.open{font-size:14px;margin-bottom:12px}
@@ -187,6 +190,7 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
 
 <div class="mbar" aria-label="Schnellzugriff">
   <a href="tel:+4369912637530"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>Anrufen</a>
+  <a href="https://wa.me/4369912637530?text=Hallo%20Netpunkt%2C%20ich%20habe%20eine%20Frage%3A%20" class="wa" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 3.6c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5z" fill="currentColor"/></svg>WhatsApp</a>
   <a href="https://www.google.com/maps/search/?api=1&query=Oswald-Redlich-Stra%C3%9Fe+36%2C+1210+Wien"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Route</a>
   <a href="#reparatur" class="hl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5z" fill="currentColor"/></svg>Anfrage</a>
 </div>
@@ -202,6 +206,7 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
       <p>Reparatur, Passfotos, Zubehör, An- und Verkauf und Paketshop für GLS und DPD. Alles in der Oswald-Redlich-Straße 36.</p>
       <div class="btns">
         <a class="btn p" href="#reparatur">Reparatur anfragen</a>
+        <a class="btn wa" href="https://wa.me/4369912637530?text=Hallo%20Netpunkt%2C%20ich%20habe%20eine%20Frage%3A%20" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 3.6c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5z" fill="currentColor"/></svg>WhatsApp</a>
         <a class="btn s" href="#kontakt">So findest du uns</a>
       </div>
     </div>
@@ -297,7 +302,7 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
 <section class="band rep" id="reparatur"><div class="wrap g">
   <div>
     <h2>Reparatur anfragen</h2>
-    <p style="margin-top:16px;font-size:17px">Beschreib kurz, was kaputt ist. Wir melden uns mit einem Kostenvoranschlag, bevor wir etwas reparieren. Oder ruf uns direkt an: <b style="white-space:nowrap">0699 126 37 530</b>.</p>
+    <p style="margin-top:16px;font-size:17px">Beschreib kurz, was kaputt ist. Wir melden uns mit einem Kostenvoranschlag, bevor wir etwas reparieren. Oder ruf uns direkt an: <b style="white-space:nowrap">0699 126 37 530</b>, oder schreib uns auf <a href="https://wa.me/4369912637530?text=Hallo%20Netpunkt%2C%20ich%20habe%20eine%20Frage%3A%20" rel="noopener">WhatsApp</a>.</p>
     <ul class="t">
       <li>Displaybruch und Touch-Probleme</li>
       <li>Akkutausch</li>
@@ -334,7 +339,7 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
   <div>
     <h2>So findest du uns</h2>
     <address><b>Netpunkt Handyshop</b><br>Oswald-Redlich-Straße 36/7/R005<br>1210 Wien<br>Telefon: <a href="tel:+4369912637530">0699 126 37 530</a><br>E-Mail: <a href="mailto:netpunkt21@gmail.com">netpunkt21@gmail.com</a><br>Instagram: <a href="https://www.instagram.com/netpunkt/">@netpunkt</a></address>
-    <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Oswald-Redlich-Stra%C3%9Fe+36%2C+1210+Wien">In Google Maps öffnen</a>
+    <div class="btns" style="margin-top:0"><a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Oswald-Redlich-Stra%C3%9Fe+36%2C+1210+Wien">In Google Maps öffnen</a><a class="btn wa" href="https://wa.me/4369912637530?text=Hallo%20Netpunkt%2C%20ich%20habe%20eine%20Frage%3A%20" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 3.6c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5z" fill="currentColor"/></svg>WhatsApp schreiben</a></div>
     <img class="photo2" src="img/laden2.jpg" alt="Eingang von Netpunkt mit GLS- und DPD-Fahnen" loading="lazy">
   </div>
 </div></section>
