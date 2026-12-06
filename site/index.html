@@ -305,10 +305,11 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
       <label for="modell">Modell<input id="modell" placeholder="z. B. iPhone 13"></label>
     </div>
     <label for="problem">Was ist kaputt?<select id="problem"><option>Display</option><option>Akku</option><option>Ladebuchse</option><option>Kamera</option><option>Wasserschaden</option><option>Sonstiges</option></select></label>
-    <label for="msg">Beschreibung<textarea id="msg" placeholder="Was ist passiert? Seit wann?"></textarea></label>
-    <label class="chk" for="ds"><input type="checkbox" id="ds"><span>Ich bin einverstanden, dass Netpunkt meine Angaben zur Bearbeitung der Anfrage verwendet.</span></label>
+    <label for="msg">Beschreibung<textarea id="msg" maxlength="2000" placeholder="Was ist passiert? Seit wann?"></textarea></label>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="website">Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="chk" for="ds"><input type="checkbox" id="ds"><span>Ich bin einverstanden, dass Netpunkt meine Angaben zur Bearbeitung der Anfrage verwendet. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
     <div class="err" id="err" role="alert"></div>
-    <button class="btn p" type="submit">Anfrage senden</button>
+    <button class="btn p" type="submit" id="fsend">Anfrage senden</button>
     <div class="ok" id="ok" role="status"></div>
   </form>
 </div></section>
@@ -358,8 +359,22 @@ footer .wrap{flex-direction:column}.row2{grid-template-columns:minmax(0,1fr)}.bt
     if(!n||!c){err.textContent='Bitte gib deinen Namen und eine Telefonnummer oder E-Mail an.';return}
     if(!document.getElementById('ds').checked){err.textContent='Bitte bestätige die Einwilligung.';return}
     err.textContent='';
-    ok.textContent='Danke, '+n+'! Das ist eine Testseite, deine Anfrage wurde deshalb noch nicht verschickt. Auf der fertigen Seite landet sie direkt bei Netpunkt.';
-    ok.classList.add('show');
+    const v=id=>document.getElementById(id).value;
+    const btn=document.getElementById('fsend');btn.disabled=true;btn.textContent='Wird gesendet …';
+    fetch('/api/anfragen',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,kontakt:c,marke:v('marke'),modell:v('modell'),problem:v('problem'),text:v('msg'),website:v('website'),einwilligung:true})})
+      .then(r=>r.json().catch(()=>({})).then(d=>{if(!r.ok)throw new Error(d.error||'Senden hat nicht geklappt.');return d}))
+      .then(d=>{
+        const link=location.origin+'/anfrage?t='+encodeURIComponent(d.token);
+        ok.innerHTML='';
+        const h=document.createElement('b');h.textContent='Danke, '+n+'! Deine Anfrage Nr. '+d.nr+' ist bei uns eingegangen.';
+        const p1=document.createElement('p');p1.style.marginTop='8px';p1.textContent='Wir melden uns so schnell wie möglich. Unter diesem Link siehst du jederzeit den Stand und unsere Antworten:';
+        const a=document.createElement('a');a.href=link;a.textContent='Stand meiner Anfrage ansehen';a.style.cssText='color:#fff;font-weight:700;display:inline-block;margin-top:8px';
+        const p2=document.createElement('p');p2.style.cssText='margin-top:8px;font-size:14px;opacity:.85';p2.textContent='Tipp: Link als Lesezeichen speichern.';
+        ok.append(h,p1,a,p2);ok.classList.add('show');
+        f.querySelectorAll('input:not([type=checkbox]),textarea').forEach(x=>x.value='');document.getElementById('ds').checked=false;
+      })
+      .catch(x=>{err.textContent=x.message+' Du kannst uns auch unter 0699 126 37 530 anrufen.'})
+      .finally(()=>{btn.disabled=false;btn.textContent='Anfrage senden'});
   });
 }
 </script>

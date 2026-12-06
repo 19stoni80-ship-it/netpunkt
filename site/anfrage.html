@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#141414">
+<title>Deine Anfrage bei Netpunkt</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#0e0e0e);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#141414,#f3f3f3);--soft:light-dark(#5c5c5c,#b5b5b5);--line:light-dark(#e0e0e0,#2e2e2e);--pk:#e6007e;--pk2:light-dark(#c4006b,#ff3aa0);--ye:#ffd200}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
+h1,h2{font-family:Saira,Archivo,sans-serif;font-weight:700;line-height:1.1;margin:0}
+p{margin:0}
+a{color:var(--pk2)}
+header{background:#141414;border-bottom:3px solid var(--pk);padding:10px max(4vw,16px)}
+header .w{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Saira,sans-serif;color:#fff;text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:8px;background:#fff}
+.logo b{color:var(--pk)}
+header a.t{color:#fff;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+main{max-width:720px;margin:0 auto;padding:28px max(4vw,16px) 60px;display:grid;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+h1{font-size:clamp(28px,5vw,38px)}
+.st{display:inline-block;font:700 16px Saira,sans-serif;padding:6px 14px;border-radius:999px;background:var(--pk);color:#fff}
+.st.zu{background:var(--soft)}
+.st.ab{background:var(--ye);color:#141414}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:16px 0 0}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.tl{display:grid;gap:12px}
+.msg{border-radius:14px;padding:12px 16px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg small{display:block;font-size:13px;color:var(--soft);margin-bottom:4px;white-space:normal}
+.msg.kunde{background:color-mix(in srgb,var(--pk) 10%,var(--card));justify-self:end;border:1px solid color-mix(in srgb,var(--pk) 30%,transparent)}
+.msg.antwort{background:var(--card);border:1px solid var(--line)}
+.msg.status{justify-self:center;background:transparent;color:var(--soft);font-size:14px;padding:2px 8px;text-align:center}
+form{display:grid;gap:12px}
+textarea{font:16px Archivo,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:100px;width:100%;resize:vertical}
+.btn{min-height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--pk);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer;justify-self:start}
+.btn:disabled{opacity:.5}
+textarea:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.err{color:#c62828;font-weight:500;font-size:14px;min-height:1.2em}
+.note{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/"><img src="img/logo.jpg" alt=""><span>NET<b>PUNKT</b></span></a>
+  <a class="t" href="tel:+4369912637530">0699 126 37 530</a>
+</div></header>
+<main>
+  <section class="box" id="kopf"><p id="laden">Anfrage wird geladen …</p></section>
+  <section id="verlauf" hidden>
+    <h2 style="font-size:22px;margin-bottom:12px">Verlauf</h2>
+    <div class="tl" id="tl"></div>
+  </section>
+  <section class="box" id="schreiben" hidden>
+    <form id="f">
+      <label for="text" style="font-weight:700">Nachricht an Netpunkt</label>
+      <textarea id="text" maxlength="2000" placeholder="Rückfrage oder Ergänzung zu deiner Anfrage"></textarea>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit" id="send">Nachricht senden</button>
+    </form>
+  </section>
+  <p class="note">Diese Seite ist nur über deinen persönlichen Link erreichbar. Gib ihn nicht weiter. Bei Fragen ruf uns einfach an: <a href="tel:+4369912637530">0699 126 37 530</a>.</p>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const token = new URLSearchParams(location.search).get('t') || '';
+  const zeit = t => new Date(t).toLocaleString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function zeige(d) {
+    const k = $('kopf'); k.innerHTML = '';
+    const top = el('div', 'top');
+    top.append(el('h1', '', 'Anfrage Nr. ' + d.nr), el('span', 'st' + (d.status.key === 'abholbereit' ? ' ab' : d.status.offen ? '' : ' zu'), d.status.label));
+    const dl = el('dl');
+    [['Eingegangen', zeit(d.created)], ['Gerät', [d.marke, d.modell].filter(Boolean).join(' ')], ['Problem', d.problem], ['Beschreibung', d.text]]
+      .filter(x => x[1]).forEach(([a, b]) => { dl.append(el('dt', '', a), el('dd', '', b)); });
+    k.append(top, dl);
+    if (d.status.key === 'abholbereit') k.append(Object.assign(el('p', '', 'Dein Gerät ist fertig. Du kannst es zu unseren Öffnungszeiten (Montag bis Freitag, 9 bis 18 Uhr) abholen.'), { style: 'margin-top:14px;font-weight:700' }));
+    const tl = $('tl'); tl.innerHTML = '';
+    if (!d.eintraege.length) tl.append(el('p', 'note', 'Noch keine Antwort. Wir melden uns so schnell wie möglich.'));
+    d.eintraege.forEach(e => {
+      const m = el('div', 'msg ' + e.art);
+      if (e.art === 'status') m.textContent = zeit(e.created) + ': Status geändert auf „' + e.text + '“';
+      else { m.append(el('small', '', (e.art === 'kunde' ? 'Du' : 'Netpunkt' + (e.von ? ' (' + e.von + ')' : '')) + ', ' + zeit(e.created))); m.append(document.createTextNode(e.text)); }
+      tl.append(m);
+    });
+    $('verlauf').hidden = false; $('schreiben').hidden = !d.status.offen;
+  }
+  async function laden(opt) {
+    try {
+      const r = await fetch('/api/anfrage/' + encodeURIComponent(token), opt);
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Die Anfrage konnte nicht geladen werden.');
+      zeige(d); return true;
+    } catch (x) { if (opt) { $('err').textContent = x.message; } else { $('kopf').innerHTML = ''; $('kopf').append(el('h1', '', 'Anfrage nicht gefunden'), Object.assign(el('p', '', x.message), { style: 'margin-top:10px' })); } return false; }
+  }
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); $('err').textContent = '';
+    const text = $('text').value.trim(); if (!text) return $('err').textContent = 'Bitte eine Nachricht eingeben.';
+    $('send').disabled = true;
+    if (await laden({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })) $('text').value = '';
+    $('send').disabled = false;
+  });
+  if (token) laden(); else { $('kopf').innerHTML = '<h1>Anfrage nicht gefunden</h1><p style="margin-top:10px">Bitte öffne den Link, den du nach dem Absenden deiner Anfrage bekommen hast.</p>'; }
+}
+</script>
+</body>
+</html>

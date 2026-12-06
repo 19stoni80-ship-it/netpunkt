@@ -37,6 +37,17 @@ Adresse: **https://netpunkt.tonisteiner.com** (Domain in `deploy.ps1`, `setup-au
 - Der Admin legt unter „Mitarbeiter“ weitere Zugänge an, setzt Passwörter zurück oder sperrt Zugänge.
 - Das Volume `netpunkt-data` enthält alle Angebote, Zugänge und Fotos – nie löschen.
 
+## Anfragen (Ticketsystem)
+
+Das Reparatur-Formular der Homepage legt eine Anfrage an (Nr. ab 1001). Der Kunde bekommt einen persönlichen Link `/anfrage?t=…`, unter dem er Status und Antworten sieht und weitere Nachrichten schicken kann.
+
+- Verwaltung, Tab „Anfragen“: Liste mit Filter nach Status und Suche, neue und unbeantwortete Nachrichten oben und markiert.
+- Antwort „An Kunden“ (sieht der Kunde über seinen Link) oder „Interne Notiz“ (nur Team).
+- Status: Neu, In Bearbeitung, Wartet auf Kunden, Wartet auf Ersatzteil, Fertig zur Abholung, Erledigt, Abgelehnt (in `STATUS` in `server.js` änderbar).
+- Kein automatischer E-Mail-Versand: „E-Mail schreiben“ öffnet das eigene Mailprogramm mit vorbereitetem Text und Link.
+- Spam-Schutz: verstecktes Feld und höchstens 5 Anfragen pro Stunde und IP.
+- Löschen nur durch den Admin.
+
 ## Automatischer Deploy (optional)
 
 1. `Autodeploy-einrichten.cmd` doppelklicken. Es erstellt einen eigenen Schlüssel `netpunkt-deploy`, der am Server nur `/opt/apps/netpunkt/server-deploy.sh` ausführen darf.

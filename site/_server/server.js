@@ -39,7 +39,20 @@ CREATE TABLE IF NOT EXISTS angebote(
   preis INTEGER, preis_alt INTEGER, preis_ab INTEGER NOT NULL DEFAULT 0, hervorheben INTEGER NOT NULL DEFAULT 0,
   gueltig_bis TEXT, hinweis TEXT NOT NULL DEFAULT '', bild TEXT, aktiv INTEGER NOT NULL DEFAULT 1,
   sort INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL, geaendert_von TEXT);
+CREATE TABLE IF NOT EXISTS anfragen(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, token TEXT UNIQUE NOT NULL, name TEXT NOT NULL, kontakt TEXT NOT NULL,
+  marke TEXT NOT NULL DEFAULT '', modell TEXT NOT NULL DEFAULT '', problem TEXT NOT NULL DEFAULT '', text TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'neu', ungelesen INTEGER NOT NULL DEFAULT 1, created INTEGER NOT NULL, updated INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS anfrage_eintraege(
+  id INTEGER PRIMARY KEY, anfrage_id INTEGER NOT NULL REFERENCES anfragen(id) ON DELETE CASCADE,
+  art TEXT NOT NULL, text TEXT NOT NULL, von TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_eintraege ON anfrage_eintraege(anfrage_id);
 `);
+// Anfrage-Nummern beginnen bei 1001
+if (!db.prepare('SELECT 1 FROM anfragen LIMIT 1').get()) { try { db.exec("INSERT INTO sqlite_sequence(name,seq) SELECT 'anfragen',1000 WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name='anfragen')"); } catch {} }
+// Statustypen der Anfragen: Schlüssel -> [Bezeichnung, offen?]
+const STATUS = { neu: ['Neu', 1], in_bearbeitung: ['In Bearbeitung', 1], wartet_kunde: ['Wartet auf Kunden', 1], wartet_teil: ['Wartet auf Ersatzteil', 1],
+  abholbereit: ['Fertig zur Abholung', 1], erledigt: ['Erledigt', 0], abgelehnt: ['Abgelehnt', 0] };
 
 const now = () => Date.now();
 const heute = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -171,6 +184,18 @@ function angebotFelder(b) {
     preis_ab: b.preisAb ? 1 : 0, hervorheben: b.hervorheben ? 1 : 0, gueltig_bis: gueltig || null, hinweis: str(b.hinweis, 60), aktiv: b.aktiv === false ? 0 : 1 };
 }
 
+// ---------- Anfragen (Tickets) ----------
+const ipOf = req => (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+const sends = new Map(); // höchstens 5 Anfragen bzw. Nachrichten pro Stunde und IP
+const zuViele = ip => { const t = now(), l = (sends.get(ip) || []).filter(x => t - x < 3600e3); sends.set(ip, l); return l.length >= 5; };
+const merke = ip => sends.get(ip).push(now());
+const statusOut = k => ({ key: k, label: (STATUS[k] || [k])[0], offen: !!(STATUS[k] || [0, 1])[1] });
+const eintraege = (id, alle) => db.prepare(`SELECT id,art,text,von,created FROM anfrage_eintraege WHERE anfrage_id=? ${alle ? '' : "AND art IN ('kunde','antwort','status')"} ORDER BY created, id`).all(id);
+function neuerEintrag(id, art, text, von) {
+  db.prepare('INSERT INTO anfrage_eintraege(anfrage_id,art,text,von,created) VALUES(?,?,?,?,?)').run(id, art, text, von, now());
+  db.prepare('UPDATE anfragen SET updated=? WHERE id=?').run(now(), id);
+}
+
 // einfacher Schutz gegen Passwort-Raten
 const fails = new Map();
 const tooMany = ip => { const f = fails.get(ip); return f && f.n >= 10 && now() - f.t < 10 * 60e3; };
@@ -185,6 +210,39 @@ async function api(req, res, url) {
     if (!(req.headers['content-type'] || '').includes('application/json')) return send(res, 415, { error: 'JSON erwartet' });
   }
   if (p === '/api/angebote' && m === 'GET') return send(res, 200, { angebote: sichtbare().map(angebotOut) });
+
+  // Anfrage über das Formular der Homepage (öffentlich)
+  if (p === '/api/anfragen' && m === 'POST') {
+    const ip = ipOf(req);
+    const b = await readBody(req);
+    if (b.website) return send(res, 200, { nr: 0, token: '' }); // Falle für Spam-Programme (verstecktes Feld)
+    if (zuViele(ip)) return send(res, 429, { error: 'Zu viele Anfragen. Bitte später noch einmal versuchen oder anrufen.' });
+    const name = str(b.name, 80), kontakt = str(b.kontakt, 120);
+    if (!name || !kontakt) return send(res, 400, { error: 'Bitte gib deinen Namen und eine Telefonnummer oder E-Mail an.' });
+    if (!b.einwilligung) return send(res, 400, { error: 'Bitte bestätige die Einwilligung.' });
+    const token = crypto.randomBytes(18).toString('base64url');
+    const r = db.prepare('INSERT INTO anfragen(token,name,kontakt,marke,modell,problem,text,created,updated) VALUES(?,?,?,?,?,?,?,?,?)')
+      .run(token, name, kontakt, str(b.marke, 40), str(b.modell, 60), str(b.problem, 40), str(b.text, 2000), now(), now());
+    merke(ip);
+    return send(res, 200, { nr: Number(r.lastInsertRowid), token });
+  }
+  // Statusseite für Kunden (über den geheimen Link)
+  const km = p.match(/^\/api\/anfrage\/([A-Za-z0-9_-]{20,40})$/);
+  if (km) {
+    const a = db.prepare('SELECT * FROM anfragen WHERE token=?').get(km[1]);
+    if (!a) return send(res, 404, { error: 'Diese Anfrage gibt es nicht (mehr).' });
+    if (m === 'POST') {
+      const ip = ipOf(req);
+      if (zuViele(ip)) return send(res, 429, { error: 'Zu viele Nachrichten. Bitte später noch einmal versuchen oder anrufen.' });
+      const b = await readBody(req), text = str(b.text, 2000);
+      if (!text) return send(res, 400, { error: 'Bitte eine Nachricht eingeben.' });
+      if (!STATUS[a.status][1]) return send(res, 400, { error: 'Diese Anfrage ist abgeschlossen. Bitte stell eine neue Anfrage oder ruf uns an.' });
+      neuerEintrag(a.id, 'kunde', text, a.name); merke(ip);
+      db.prepare('UPDATE anfragen SET ungelesen=1 WHERE id=?').run(a.id);
+    }
+    return send(res, 200, { nr: a.id, name: a.name, marke: a.marke, modell: a.modell, problem: a.problem, text: a.text, created: a.created,
+      status: statusOut(a.status), eintraege: eintraege(a.id, false).map(e => e.art === 'status' ? { ...e, von: '' } : e) });
+  }
 
   if (p === '/api/login' && m === 'POST') {
     const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
@@ -255,6 +313,35 @@ async function api(req, res, url) {
     }
   }
 
+  // Anfragen bearbeiten (alle angemeldeten Mitarbeiter)
+  if (p === '/api/verwaltung/anfragen' && m === 'GET') {
+    const list = db.prepare(`SELECT a.id,a.name,a.kontakt,a.marke,a.modell,a.problem,a.status,a.ungelesen,a.created,a.updated,
+      (SELECT COUNT(*) FROM anfrage_eintraege e WHERE e.anfrage_id=a.id AND e.art IN ('kunde','antwort')) nachrichten FROM anfragen a ORDER BY a.ungelesen DESC, a.updated DESC`).all();
+    return send(res, 200, { anfragen: list.map(a => ({ ...a, ungelesen: !!a.ungelesen, status: statusOut(a.status) })), statusliste: Object.keys(STATUS).map(statusOut) });
+  }
+  const tm = p.match(/^\/api\/verwaltung\/anfragen\/(\d+)(\/eintrag)?$/);
+  if (tm) {
+    const a = db.prepare('SELECT * FROM anfragen WHERE id=?').get(+tm[1]);
+    if (!a) return send(res, 404, { error: 'Anfrage nicht gefunden.' });
+    if (m === 'GET' && !tm[2]) {
+      db.prepare('UPDATE anfragen SET ungelesen=0 WHERE id=?').run(a.id);
+      return send(res, 200, { anfrage: { ...a, ungelesen: false, status: statusOut(a.status), eintraege: eintraege(a.id, true) }, statusliste: Object.keys(STATUS).map(statusOut) });
+    }
+    if (m === 'POST' && tm[2]) {
+      const b = await readBody(req), text = str(b.text, 4000), art = b.art === 'notiz' ? 'notiz' : 'antwort';
+      const st = b.status && STATUS[b.status] && b.status !== a.status ? b.status : null;
+      if (!text && !st) return send(res, 400, { error: 'Bitte eine Nachricht schreiben oder einen neuen Status wählen.' });
+      if (text) neuerEintrag(a.id, art, text, u.display);
+      if (st) { db.prepare('UPDATE anfragen SET status=? WHERE id=?').run(st, a.id); neuerEintrag(a.id, 'status', STATUS[st][0], u.display); }
+      return send(res, 200, { ok: true });
+    }
+    if (m === 'DELETE' && !tm[2]) {
+      if (!u.is_admin) return send(res, 403, { error: 'Nur der Admin kann Anfragen löschen.' });
+      db.prepare('DELETE FROM anfragen WHERE id=?').run(a.id);
+      return send(res, 200, { ok: true });
+    }
+  }
+
   // Mitarbeiter-Zugänge (nur Admin)
   if (p.startsWith('/api/verwaltung/benutzer')) {
     if (!u.is_admin) return send(res, 403, { error: 'Nur für den Admin.' });
@@ -305,6 +392,7 @@ function serveStatic(req, res, url) {
   if (rel === '/verwaltung') rel = '/verwaltung.html';
   if (rel === '/impressum') rel = '/impressum.html';
   if (rel === '/datenschutz') rel = '/datenschutz.html';
+  if (rel === '/anfrage') rel = '/anfrage.html';
   let base = SITE_DIR;
   const bm = rel.match(/^\/bilder\/([a-f0-9]{24}\.(jpg|png|webp))$/);
   if (bm) { base = IMG_DIR; rel = '/' + bm[1]; }

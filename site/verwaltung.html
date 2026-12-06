@@ -85,12 +85,44 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .sheet .box{max-width:440px;width:100%;display:grid;gap:14px}
 .pw{font:700 22px ui-monospace,Menlo,monospace;background:var(--bg);border-radius:10px;padding:12px;text-align:center;letter-spacing:.04em;overflow-wrap:anywhere}
 .users .item{grid-template-columns:minmax(0,1fr) auto}
+.badge{background:var(--pk);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:38px;padding:0 14px;font:500 14px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414}
+.tkt{grid-template-columns:minmax(0,1fr) auto;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.tkt:hover{border-color:var(--pk)}
+.tkt.neu{border-left:5px solid var(--pk)}
+.tkt .nr{font:700 15px Saira,sans-serif;color:var(--soft)}
+.st.s-neu{background:color-mix(in srgb,var(--pk) 16%,transparent);color:var(--pk2)}
+.st.s-abholbereit{background:color-mix(in srgb,var(--ye) 40%,transparent);color:light-dark(#5a4a00,#ffe066)}
+.st.s-erledigt,.st.s-abgelehnt{background:color-mix(in srgb,var(--soft) 18%,transparent);color:var(--soft)}
+.st.s-in_bearbeitung,.st.s-wartet_kunde,.st.s-wartet_teil{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:20px;align-items:start}
+.tkf{position:sticky;top:84px}
+.tl{display:grid;gap:10px}
+.msg{border-radius:12px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);background:var(--card)}
+.msg small{display:block;font-size:13px;color:var(--soft);margin-bottom:3px;white-space:normal}
+.msg.kunde{border-color:color-mix(in srgb,var(--pk) 35%,transparent);background:color-mix(in srgb,var(--pk) 7%,var(--card))}
+.msg.notiz{background:color-mix(in srgb,var(--ye) 18%,var(--card));border-style:dashed}
+.msg.status{border:0;background:transparent;color:var(--soft);font-size:14px;padding:2px 4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg label{display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:42px;font-weight:700;font-size:14px}
+.seg input:checked+span{background:#141414;color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--ye);outline-offset:-3px}
+.hinw{font-size:13px;color:var(--soft)}
+.tkacts{display:flex;flex-wrap:wrap;gap:8px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin-top:10px;font-size:15px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#141414;color:#fff;border-left:4px solid var(--pk);padding:12px 18px;border-radius:10px;z-index:30;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .toast[hidden]{display:none}
-@media(max-width:760px){.ed{grid-template-columns:minmax(0,1fr)}.pv{position:static}}
+@media(max-width:760px){.ed,.tk{grid-template-columns:minmax(0,1fr)}.pv,.tkf{position:static}}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row>:first-child{grid-column:1/-1}.row2{grid-template-columns:minmax(0,1fr)}
 .item{grid-template-columns:56px minmax(0,1fr)}.thumb{width:56px;height:56px}.item .acts{grid-column:1/-1;justify-content:flex-start}
-header .who{display:none}h1{font-size:26px}}
+header .who{display:none}h1{font-size:26px}
+.item.tkt{grid-template-columns:minmax(0,1fr) auto;gap:8px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px}.chips button{flex:none}
+header a.h{display:none}header button{padding:0 10px;font-size:13px;min-height:36px}.logo span{font-size:17px}.logo img{width:30px;height:30px}}
 </style>
 </head>
 <body>
@@ -128,11 +160,42 @@ header .who{display:none}h1{font-size:26px}}
 
   <section id="vMain" hidden>
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tAng" aria-selected="true">Angebote</button>
+      <button type="button" role="tab" id="tAnf" aria-selected="true">Anfragen <span class="badge" id="badge" hidden></span></button>
+      <button type="button" role="tab" id="tAng" aria-selected="false">Angebote</button>
       <button type="button" role="tab" id="tUsr" aria-selected="false" hidden>Mitarbeiter</button>
     </div>
 
-    <div id="pAng">
+    <div id="pAnf">
+      <div class="bar"><h1>Anfragen</h1><input id="suche" type="search" placeholder="Suchen: Name, Nr., Gerät" style="max-width:280px"></div>
+      <div class="chips" id="chips"></div>
+      <div class="list" id="alist"></div>
+    </div>
+
+    <div id="pTk" hidden>
+      <div class="bar"><h1 id="tkTitle">Anfrage</h1><button class="btn" type="button" id="tkBack">Zurück</button></div>
+      <div class="tk">
+        <div>
+          <div class="box" id="tkInfo"></div>
+          <h2 style="margin:20px 0 10px;font-size:20px">Verlauf</h2>
+          <div class="tl" id="tkTl"></div>
+        </div>
+        <form class="box tkf" id="fTk">
+          <h2 style="font-size:20px">Antworten</h2>
+          <div class="seg" role="radiogroup" aria-label="Art">
+            <label><input type="radio" name="art" value="antwort" checked><span>An Kunden</span></label>
+            <label><input type="radio" name="art" value="notiz"><span>Interne Notiz</span></label>
+          </div>
+          <textarea id="tkText" maxlength="4000" placeholder="Nachricht an den Kunden"></textarea>
+          <label>Status<select id="tkSt"></select></label>
+          <div class="err" id="tkErr" role="alert"></div>
+          <button class="btn p" type="submit" id="tkSave">Speichern</button>
+          <p class="hinw" id="tkHinw"></p>
+          <div class="tkacts" id="tkActs"></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="pAng" hidden>
       <div class="bar"><h1>Angebote</h1><button class="btn p" type="button" id="btnNeu">+ Neues Angebot</button></div>
       <p style="color:var(--soft);margin:-6px 0 16px;font-size:14px">Die Reihenfolge hier ist die Reihenfolge auf der Homepage. Abgelaufene und ausgeblendete Angebote sieht nur ihr.</p>
       <div class="list" id="list"></div>
@@ -224,7 +287,7 @@ header .who{display:none}h1{font-size:26px}}
     try { me = (await call('/api/me')).user; } catch { me = null; }
     if (!me) return show('vLogin');
     if (me.mustChange) { $('pwInfo').textContent = 'Willkommen! Bitte zuerst ein eigenes Passwort mit mindestens 10 Zeichen festlegen.'; $('pCancel').hidden = true; return show('vPw'); }
-    $('tUsr').hidden = !me.admin; show('vMain'); tab('ang'); laden();
+    $('tUsr').hidden = !me.admin; show('vMain'); tab('anf'); laden();
   }
 
   $('fLogin').addEventListener('submit', async e => {
@@ -243,11 +306,86 @@ header .who{display:none}h1{font-size:26px}}
   });
 
   function tab(t) {
-    $('tAng').setAttribute('aria-selected', t === 'ang'); $('tUsr').setAttribute('aria-selected', t === 'usr');
-    $('pAng').hidden = t !== 'ang'; $('pEd').hidden = true; $('pUsr').hidden = t !== 'usr';
+    $('tAnf').setAttribute('aria-selected', t === 'anf'); $('tAng').setAttribute('aria-selected', t === 'ang'); $('tUsr').setAttribute('aria-selected', t === 'usr');
+    $('pAnf').hidden = t !== 'anf'; $('pTk').hidden = true; $('pAng').hidden = t !== 'ang'; $('pEd').hidden = true; $('pUsr').hidden = t !== 'usr';
     if (t === 'usr') ladeBenutzer();
+    if (t === 'anf') ladeAnfragen();
   }
-  $('tAng').onclick = () => tab('ang'); $('tUsr').onclick = () => tab('usr');
+  $('tAnf').onclick = () => tab('anf'); $('tAng').onclick = () => tab('ang'); $('tUsr').onclick = () => tab('usr');
+
+  // ---------- Anfragen (Tickets) ----------
+  let anfragen = [], statusliste = [], filter = 'offen', ticket = null;
+  const zeit = t => new Date(t).toLocaleString('de-AT', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const stBadge = st => `<span class="st s-${esc(st.key)}">${esc(st.label)}</span>`;
+  async function ladeAnfragen() {
+    try { const d = await call('/api/verwaltung/anfragen'); anfragen = d.anfragen; statusliste = d.statusliste; anfListe(); }
+    catch (x) { if (x.status === 401) { me = null; show('vLogin'); } else $('alist').innerHTML = `<p class="empty">${esc(x.message)}</p>`; }
+  }
+  function anfListe() {
+    const n = anfragen.filter(a => a.ungelesen).length; $('badge').hidden = !n; $('badge').textContent = n;
+    const cnt = k => anfragen.filter(a => k === 'alle' || (k === 'offen' ? a.status.offen : a.status.key === k)).length;
+    $('chips').innerHTML = [['offen', 'Offen'], ...statusliste.map(s => [s.key, s.label]), ['alle', 'Alle']]
+      .map(([k, l]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${filter === k}">${esc(l)} (${cnt(k)})</button>`).join('');
+    const q = $('suche').value.trim().toLowerCase();
+    const l = anfragen.filter(a => (filter === 'alle' || (filter === 'offen' ? a.status.offen : a.status.key === filter))
+      && (!q || [a.id, a.name, a.kontakt, a.marke, a.modell, a.problem].join(' ').toLowerCase().includes(q)));
+    $('alist').innerHTML = l.length ? l.map(a => `<button type="button" class="item tkt${a.ungelesen ? ' neu' : ''}" data-id="${a.id}">
+      <div><span class="nr">Nr. ${a.id}</span><h3>${esc(a.name)}</h3>
+      <div class="meta">${stBadge(a.status)}<span>${esc([a.marke, a.modell].filter(Boolean).join(' '))}${a.problem ? ', ' + esc(a.problem) : ''}</span><span>${a.nachrichten} Nachricht${a.nachrichten === 1 ? '' : 'en'}</span></div></div>
+      <div class="meta" style="flex-direction:column;align-items:flex-end;gap:0"><span>${esc(zeit(a.updated))}</span></div></button>`).join('')
+      : `<div class="empty box"><p>${anfragen.length ? 'Keine Anfragen in dieser Auswahl.' : 'Noch keine Anfragen. Sobald jemand das Formular auf der Homepage abschickt, erscheint die Anfrage hier.'}</p></div>`;
+  }
+  $('chips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) { filter = b.dataset.k; anfListe(); } });
+  $('suche').addEventListener('input', anfListe);
+  $('alist').addEventListener('click', e => { const b = e.target.closest('.tkt'); if (b) oeffneTicket(+b.dataset.id); });
+  $('tkBack').onclick = () => { $('pTk').hidden = true; $('pAnf').hidden = false; ladeAnfragen(); };
+
+  async function oeffneTicket(id) {
+    try {
+      const d = await call('/api/verwaltung/anfragen/' + id); ticket = d.anfrage; statusliste = d.statusliste;
+      $('pAnf').hidden = true; $('pTk').hidden = false; scrollTo(0, 0);
+      $('tkTitle').textContent = 'Anfrage Nr. ' + ticket.id;
+      const kontakt = ticket.kontakt, istMail = /@/.test(kontakt), tel = kontakt.replace(/[^\d+]/g, '');
+      $('tkInfo').innerHTML = `<div class="bar" style="margin:0"><h2 style="font-size:22px">${esc(ticket.name)}</h2>${stBadge(ticket.status)}</div>
+        <dl class="kv"><dt>Kontakt</dt><dd>${esc(kontakt)}</dd><dt>Gerät</dt><dd>${esc([ticket.marke, ticket.modell].filter(Boolean).join(' ') || '–')}</dd>
+        <dt>Problem</dt><dd>${esc(ticket.problem || '–')}</dd><dt>Eingegangen</dt><dd>${esc(zeit(ticket.created))}</dd>${ticket.text ? `<dt>Beschreibung</dt><dd>${esc(ticket.text)}</dd>` : ''}</dl>`;
+      $('tkTl').innerHTML = ticket.eintraege.length ? ticket.eintraege.map(e => e.art === 'status'
+        ? `<div class="msg status">${esc(zeit(e.created))}: ${esc(e.von)} hat den Status auf „${esc(e.text)}“ gesetzt</div>`
+        : `<div class="msg ${esc(e.art)}"><small>${e.art === 'kunde' ? 'Kunde' : e.art === 'notiz' ? 'Interne Notiz von ' + esc(e.von) : 'Antwort von ' + esc(e.von)}, ${esc(zeit(e.created))}</small>${esc(e.text)}</div>`).join('')
+        : '<p class="hinw">Noch keine Nachrichten.</p>';
+      $('tkSt').innerHTML = statusliste.map(s => `<option value="${esc(s.key)}"${s.key === ticket.status.key ? ' selected' : ''}>${esc(s.label)}</option>`).join('');
+      $('tkText').value = ''; $('tkErr').textContent = ''; artGeaendert();
+      const link = location.origin + '/anfrage?t=' + ticket.token;
+      $('tkActs').innerHTML = (tel.length >= 6 && !istMail ? `<a class="btn sm" href="tel:${esc(tel)}">Anrufen</a>` : '')
+        + (istMail ? `<a class="btn sm" id="tkMail" href="#">E-Mail schreiben</a>` : '')
+        + `<button class="btn sm" type="button" id="tkLink">Kunden-Link kopieren</button>`
+        + (me.admin ? `<button class="btn sm d" type="button" id="tkDel">Löschen</button>` : '');
+      if (istMail) $('tkMail').onclick = e => {
+        const letzte = [...ticket.eintraege].reverse().find(x => x.art === 'antwort');
+        const body = `Hallo ${ticket.name},\n\n${$('tkText').value.trim() || letzte?.text || ''}\n\nDen Stand Ihrer Anfrage sehen Sie jederzeit hier:\n${link}\n\nViele Grüße\nNetpunkt Handyshop\n0699 126 37 530`;
+        e.currentTarget.href = `mailto:${encodeURIComponent(kontakt)}?subject=${encodeURIComponent('Ihre Anfrage Nr. ' + ticket.id + ' bei Netpunkt')}&body=${encodeURIComponent(body)}`;
+      };
+      $('tkLink').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Link kopiert'); } catch { sheet('Kunden-Link', `<p class="pw" style="font-size:14px">${esc(link)}</p>`, [['Schließen', 'p', null]]); } };
+      if (me.admin) $('tkDel').onclick = () => sheet('Anfrage löschen?', `<p>Anfrage Nr. ${ticket.id} von ${esc(ticket.name)} wird mit allen Nachrichten endgültig gelöscht.</p>`,
+        [['Abbrechen', '', null], ['Löschen', 'd', async () => { try { await call('/api/verwaltung/anfragen/' + ticket.id, { method: 'DELETE', body: {} }); toast('Gelöscht'); $('tkBack').click(); } catch (x) { toast(x.message); } }]]);
+    } catch (x) { toast(x.message); }
+  }
+  function artGeaendert() {
+    const notiz = document.querySelector('input[name=art]:checked').value === 'notiz';
+    $('tkText').placeholder = notiz ? 'Nur für das Team sichtbar' : 'Nachricht an den Kunden';
+    $('tkHinw').textContent = notiz ? 'Interne Notizen sieht der Kunde nicht.'
+      : 'Der Kunde sieht die Antwort über seinen persönlichen Link. Er bekommt keine automatische Benachrichtigung, also bei Bedarf anrufen oder per E-Mail Bescheid geben.';
+  }
+  document.querySelectorAll('input[name=art]').forEach(r => r.addEventListener('change', artGeaendert));
+  $('fTk').addEventListener('submit', async e => {
+    e.preventDefault(); $('tkErr').textContent = '';
+    const body = { text: $('tkText').value, art: document.querySelector('input[name=art]:checked').value, status: $('tkSt').value };
+    $('tkSave').disabled = true;
+    try { await call(`/api/verwaltung/anfragen/${ticket.id}/eintrag`, { method: 'POST', body }); toast('Gespeichert'); oeffneTicket(ticket.id); }
+    catch (x) { $('tkErr').textContent = x.message; }
+    finally { $('tkSave').disabled = false; }
+  });
+  setInterval(() => { if (me && !me.mustChange && !$('pAnf').hidden) ladeAnfragen(); }, 60000);
 
   // ---------- Angebote ----------
   async function laden() {
