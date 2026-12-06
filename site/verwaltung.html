@@ -362,7 +362,7 @@ header a.h{display:none}header button{padding:0 10px;font-size:13px;min-height:3
         + (me.admin ? `<button class="btn sm d" type="button" id="tkDel">Löschen</button>` : '');
       if (istMail) $('tkMail').onclick = e => {
         const letzte = [...ticket.eintraege].reverse().find(x => x.art === 'antwort');
-        const body = `Hallo ${ticket.name},\n\n${$('tkText').value.trim() || letzte?.text || ''}\n\nDen Stand Ihrer Anfrage sehen Sie jederzeit hier:\n${link}\n\nViele Grüße\nNetpunkt Handyshop\n0699 126 37 530`;
+        const body = `Hallo ${ticket.name},\n\n${$('tkText').value.trim() || letzte?.text || ''}\n\nDen Stand Ihrer Anfrage sehen Sie jederzeit hier:\n${link}\n\nViele Grüße\nNetpunkt Handyshop\n+43 699 126 37 530`;
         e.currentTarget.href = `mailto:${encodeURIComponent(kontakt)}?subject=${encodeURIComponent('Ihre Anfrage Nr. ' + ticket.id + ' bei Netpunkt')}&body=${encodeURIComponent(body)}`;
       };
       $('tkLink').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Link kopiert'); } catch { sheet('Kunden-Link', `<p class="pw" style="font-size:14px">${esc(link)}</p>`, [['Schließen', 'p', null]]); } };
