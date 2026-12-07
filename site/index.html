@@ -116,8 +116,10 @@ footer a.login svg{width:18px;height:18px}
 .pr s{font-size:18px;color:var(--soft)}
 .pr .ab{font-size:18px;font-weight:700}
 .until{font-size:13px}
-.ofoto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--panel)}
-.offer.foto .tag{top:28px;right:28px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ofoto{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:10px;background:#1b1b1b}
+.offer.foto>*{order:2}
+.offer.foto .ofoto{order:0}
+.offer.foto .tag{order:1;position:static;align-self:flex-start}
 .burger{display:none;width:48px;height:48px;border:0;background:transparent;cursor:pointer;padding:12px;flex-direction:column;justify-content:space-between}
 .burger span{display:block;height:3px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
 .burger[aria-expanded=true] span:nth-child(1){transform:translateY(9.5px) rotate(45deg)}

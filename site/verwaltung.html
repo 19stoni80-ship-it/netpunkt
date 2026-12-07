@@ -72,8 +72,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .offer p{color:#555}.offer.hot p{color:#cfcfcf}
 .offer .tag{position:absolute;top:14px;right:14px;background:var(--pk);color:#fff;font:700 14px Saira,sans-serif;padding:4px 12px;border-radius:999px}
 .offer.hot .tag{background:var(--ye);color:#141414}
-.offer img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
-.offer.foto .tag{top:26px;right:26px}
+.offer img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:10px;background:#1b1b1b}
+.offer.foto>*{order:2}.offer.foto img{order:0}.offer.foto .tag{order:1;position:static;align-self:flex-start}
 .offer .pr{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .offer .pr b{font:800 36px/1 Saira,sans-serif;color:#c4006b}.offer.hot .pr b{color:var(--ye)}
 .offer .pr s{color:#777}.offer.hot .pr s{color:#aaa}
