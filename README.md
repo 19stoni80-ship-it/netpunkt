@@ -1,6 +1,6 @@
 # Netpunkt Homepage
 
-Homepage für Netpunkt Handyshop, Oswald-Redlich-Straße 36, 1210 Wien: Reparatur, Passfoto, Zubehör, An- und Verkauf, Entsperren sowie Paketshop für GLS und DPD.
+Homepage für Netpunkt Handyshop, Oswald-Redlich-Straße 36, 1210 Wien: Reparatur, Passfoto, Zubehör, An- und Verkauf und Entsperren sowie Kopie, Druck und Scan.
 
 Seite (`site/`) mit kleiner Angebots-Verwaltung: Node-Server ohne Abhängigkeiten (`site/_server/server.js`), SQLite und Fotos im Volume `netpunkt-data`, Container `netpunkt` im Docker-Netz `web` hinter Caddy, auf demselben Server wie die Tonisteiner Spiele.
 
