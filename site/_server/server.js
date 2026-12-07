@@ -159,7 +159,7 @@ function indexMitAngeboten(html) {
   const list = sichtbare();
   if (!list.length) return html.replace(/<!--ANGEBOTE-START-->[\s\S]*?<!--ANGEBOTE-ENDE-->/, '').replace(/<a[^>]*href="#angebote"[^>]*>Angebote<\/a>\s*/g, '');
   if (!list.some(a => a.geaendert_von === 'Muster')) html = html.replace(/<!--MUSTER-->[\s\S]*?<!--\/MUSTER-->/, '');
-  return html.replace(/(<div class="offers">)[\s\S]*?(<\/div><!--OFFERS-ENDE-->)/, () => `<div class="offers">\n    ${list.map(karteHtml).join('\n    ')}\n  </div><!--OFFERS-ENDE-->`);
+  return html.replace(/<div class="offers[^"]*">[\s\S]*?<\/div><!--OFFERS-ENDE-->/, () => `<div class="offers n${list.length}">\n    ${list.map(karteHtml).join('\n    ')}\n  </div><!--OFFERS-ENDE-->`);
 }
 
 function bildSpeichern(dataUrl) {
