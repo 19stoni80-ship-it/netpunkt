@@ -8,3 +8,5 @@ id_*
 Thumbs.db
 desktop.ini
 .vscode/
+# Server-Einstellungen für easyname (nicht ins Repository)
+site/_php/config.php

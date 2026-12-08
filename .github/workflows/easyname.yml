@@ -1,0 +1,82 @@
+name: Upload zu easyname
+
+# Lädt die Seite bei jedem Push auf main per SFTP zu easyname hoch.
+# Läuft erst, wenn die Secrets EASYNAME_HOST, EASYNAME_USER, EASYNAME_PASSWORD und EASYNAME_PATH gesetzt sind
+# (Settings -> Secrets and variables -> Actions). Optional: EASYNAME_KNOWN_HOSTS für eine feste Host-Prüfung.
+# Der Datenordner (Datenbank und Fotos) liegt neben dem Upload-Ordner und wird nie angefasst.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/easyname.yml"
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-easyname
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Einrichtung prüfen
+        id: check
+        env:
+          H: ${{ secrets.EASYNAME_HOST }}
+          U: ${{ secrets.EASYNAME_USER }}
+          P: ${{ secrets.EASYNAME_PASSWORD }}
+          D: ${{ secrets.EASYNAME_PATH }}
+        run: |
+          if [ -z "$H" ] || [ -z "$U" ] || [ -z "$P" ] || [ -z "$D" ]; then
+            echo "::notice::Upload zu easyname noch nicht eingerichtet (Secrets fehlen) – siehe README."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Code holen
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Hochladen (SFTP)
+        if: steps.check.outputs.ready == 'true'
+        env:
+          H: ${{ secrets.EASYNAME_HOST }}
+          U: ${{ secrets.EASYNAME_USER }}
+          LFTP_PASSWORD: ${{ secrets.EASYNAME_PASSWORD }}
+          D: ${{ secrets.EASYNAME_PATH }}
+          KH: ${{ secrets.EASYNAME_KNOWN_HOSTS }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          install -m 700 -d ~/.ssh
+          if [ -n "$KH" ]; then
+            printf '%s\n' "$KH" > ~/.ssh/known_hosts
+            CONFIRM="set sftp:auto-confirm no"
+          else
+            CONFIRM="set sftp:auto-confirm yes"
+          fi
+          # Ohne --delete: am Server wird nichts gelöscht, nur Neues und Geändertes hochgeladen.
+          lftp --env-password -u "$U" "sftp://$H" <<LFTP
+          set net:max-retries 3
+          set net:timeout 30
+          $CONFIRM
+          mirror --reverse --only-newer --no-perms --verbose=1 \
+            --exclude-glob _server/ \
+            --exclude-glob _php/config.php \
+            --exclude-glob _php/router-lokal.php \
+            site/ "$D/"
+          bye
+          LFTP
+
+      - name: Seite prüfen
+        if: steps.check.outputs.ready == 'true'
+        env:
+          URL: ${{ vars.EASYNAME_URL }}
+        run: |
+          if [ -z "$URL" ]; then echo "Keine Variable EASYNAME_URL – Prüfung übersprungen."; exit 0; fi
+          sleep 3
+          curl -fsS -o /dev/null -w "Startseite: %{http_code}\n" "$URL/"
+          curl -fsS "$URL/api/angebote" | head -c 120; echo

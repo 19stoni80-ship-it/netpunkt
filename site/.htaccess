@@ -1,0 +1,45 @@
+# Netpunkt – Einstellungen für Apache (easyname). Wird vom automatischen Upload mit hochgeladen.
+Options -Indexes
+DirectoryIndex _php/start.php
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# immer https
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Startseite mit den aktuellen Angeboten
+RewriteRule ^(index\.html)?$ _php/start.php [L]
+# Schnittstelle für Verwaltung, Formular und Statusseite
+RewriteRule ^api/ _php/api.php [L]
+# hochgeladene Fotos aus dem Datenordner
+RewriteRule ^bilder/([a-f0-9]{24}\.(jpg|png|webp))$ _php/bild.php?n=$1 [L]
+# kurze Adressen
+RewriteRule ^(verwaltung|impressum|datenschutz|anfrage)/?$ $1.html [L]
+
+# Interne Dateien (_php, _server, versteckte Dateien) nicht direkt aufrufbar,
+# außer den drei Einstiegen, die oben angesprungen werden
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^(_|\.) - [R=404,L]
+RewriteRule ^_php/(lib|config)\.php$ - [R=404,L]
+RewriteRule ^_server/ - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "same-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\.(html)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(woff2|jpg|jpeg|png|webp|svg|ico)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>

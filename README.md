@@ -58,6 +58,37 @@ Das Reparatur-Formular der Homepage legt eine Anfrage an (Nr. ab 1001). Der Kund
 Bis die Secrets gesetzt sind, läuft der Workflow durch, ohne etwas zu tun.
 Nicht den Schlüssel von Die Erben oder Abo-Sale verwenden.
 
+## Umzug zu easyname (PHP)
+
+Für Webhosting ohne Node gibt es denselben Server-Teil in PHP (`site/_php/`), mit gleicher API, gleichen Seiten und gleicher Verwaltung.
+
+| Datei | Zweck |
+|---|---|
+| `site/.htaccess` | Weiterleitungen für Apache: `/` → Startseite mit Angeboten, `/api/…`, `/bilder/…`, kurze Adressen, https, Schutz der internen Dateien |
+| `site/_php/lib.php` | Datenbank (SQLite), Angebote, Hilfen |
+| `site/_php/api.php` | Alle Schnittstellen (Angebote, Anfragen, Login, Mitarbeiter) |
+| `site/_php/start.php`, `bild.php` | Startseite mit Angeboten, Angebotsfotos |
+| `site/_php/router-lokal.php` | Nur zum Testen: `NETPUNKT_DATA=/tmp/np php -S 127.0.0.1:8098 -t site site/_php/router-lokal.php` |
+| `.github/workflows/easyname.yml` | Upload per SFTP bei jedem Push auf `main` |
+
+Voraussetzungen bei easyname: Paket mit SSH/SFTP-Zugang, PHP 8.2 oder neuer (mit `pdo_sqlite`, bei easyname Standard).
+
+Einrichtung:
+
+1. Im easyname-Kundenbereich die Domain anlegen und auf einen Ordner zeigen lassen, z. B. `/html/netpunkt`. Ein SSL-Zertifikat (Let's Encrypt) für die Domain aktivieren.
+2. Im GitHub-Repository unter **Settings → Secrets and variables → Actions** diese Secrets anlegen (nie in Chat oder Repository schreiben):
+   - `EASYNAME_HOST`: SFTP-Server aus dem easyname-Kundenbereich
+   - `EASYNAME_USER`, `EASYNAME_PASSWORD`: SFTP-Benutzer und Passwort (am besten ein eigener SFTP-Zugang nur für den Upload)
+   - `EASYNAME_PATH`: der Ordner der Domain, z. B. `/html/netpunkt`
+   - optional `EASYNAME_KNOWN_HOSTS`: Ausgabe von `ssh-keyscan <EASYNAME_HOST>`, damit der Server-Schlüssel fest geprüft wird
+   - optional unter **Variables**: `EASYNAME_URL`, z. B. `https://www.netpunkt.at`, für eine Prüfung nach dem Upload
+3. Unter **Actions → Upload zu easyname → Run workflow** einmal starten (danach automatisch bei jedem Push).
+4. Die Seite einmal aufrufen. Dabei entsteht **neben** dem Domain-Ordner der Datenordner `netpunkt-daten` (Datenbank, Fotos, gesperrt per `.htaccess`). Darin steht `admin-erstpasswort.txt` mit dem Erst-Passwort für `thomas` (per FileZilla oder Dateimanager öffnen). Nach dem ersten Login wird die Datei automatisch gelöscht.
+
+Der Upload löscht am Server nichts und lässt den Datenordner in Ruhe. Soll der Datenordner woanders liegen: am Server eine Datei `_php/config.php` mit `<?php $DATA_DIR = '/pfad/zum/ordner';` anlegen (wird vom Upload nicht überschrieben).
+
+Unterschied zum Node-Server: Passwörter werden mit `password_hash` gespeichert. Beim Übernehmen der alten Datenbank müssen alle Zugänge daher ein neues Passwort bekommen.
+
 ## Geheimnisse
 
 Keine Schlüssel, Passwörter oder Server-Adressen ins Repository – es ist öffentlich.
