@@ -26,7 +26,7 @@ jobs:
           cls -1F "$D/"
           echo "== Darüber =="
           cls -1F "$D/../"
-          echo "== zwei Ebenen tief ab Start =="
-          find -d 2 .
+          echo "== Web-Ordner =="
+          cls -1F html/ httpdocs/ error_docs/ logs/
           bye
           LFTP
