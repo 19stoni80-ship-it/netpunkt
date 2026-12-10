@@ -27,20 +27,8 @@ jobs:
           echo "== Darüber =="
           cls -1F "$D/../"
           echo "== Web-Ordner =="
-          cls -l netpunkt/ netpunkt/assets/
-          echo "== index.html (Anfang) =="
-          cat netpunkt/index.html
-          echo "== config.js =="
-          cat netpunkt/config.js
-          echo "== 404-Seite =="
-          cat error_docs/not_found.html
-          echo "== Fehlerlog netpunkt.at =="
-          !true
-          get -O /tmp logs/netpunkt.at/error_log
-          get -O /tmp logs/netpunkt.at/proxy_error_log
+          get -O /tmp logs/netpunkt.at/access_ssl_log
+          get -O /tmp logs/netpunkt.at/proxy_access_ssl_log
           bye
           LFTP
-          for f in /tmp/error_log /tmp/proxy_error_log; do [ -f "$f" ] && { echo "== $f"; tail -n 6 "$f"; }; done
-          cat > /dev/null <<LFTP
-          bye
-          LFTP
+          for f in /tmp/access_ssl_log /tmp/proxy_access_ssl_log; do [ -f "$f" ] && { echo "== $f"; tail -n 12 "$f" | sed -E 's/^[0-9a-f.:]+ /IP /'; }; done
