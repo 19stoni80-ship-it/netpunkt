@@ -27,8 +27,10 @@ jobs:
           echo "== Darüber =="
           cls -1F "$D/../"
           echo "== Web-Ordner =="
+          cls -l
+          cls -l html/
           get -O /tmp logs/netpunkt.at/access_ssl_log
           get -O /tmp logs/netpunkt.at/proxy_access_ssl_log
           bye
           LFTP
-          for f in /tmp/access_ssl_log /tmp/proxy_access_ssl_log; do [ -f "$f" ] && { echo "== $f"; tail -n 12 "$f" | sed -E 's/^[0-9a-f.:]+ /IP /'; }; done
+          for f in /tmp/access_ssl_log /tmp/proxy_access_ssl_log; do [ -f "$f" ] && { echo "== $f"; tail -n 4 "$f" | sed -E 's/^[0-9a-f.:]+ /IP /'; }; done
