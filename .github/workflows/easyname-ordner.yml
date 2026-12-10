@@ -27,6 +27,14 @@ jobs:
           echo "== Darüber =="
           cls -1F "$D/../"
           echo "== Web-Ordner =="
-          cls -1F html/ httpdocs/ error_docs/ logs/
+          cls -1F netpunkt/ logs/netpunkt.at/
+          echo "== Fehlerlog netpunkt.at =="
+          !true
+          get -O /tmp logs/netpunkt.at/error_log
+          get -O /tmp logs/netpunkt.at/proxy_error_log
+          bye
+          LFTP
+          for f in /tmp/error_log /tmp/proxy_error_log; do [ -f "$f" ] && { echo "== $f"; tail -n 15 "$f"; }; done
+          cat > /dev/null <<LFTP
           bye
           LFTP
