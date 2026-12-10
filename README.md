@@ -75,11 +75,11 @@ Voraussetzungen bei easyname: Paket mit SSH/SFTP-Zugang, PHP 8.2 oder neuer (mit
 
 Einrichtung:
 
-1. Im easyname-Kundenbereich die Domain anlegen und auf einen Ordner zeigen lassen, z. B. `/html/netpunkt`. Ein SSL-Zertifikat (Let's Encrypt) für die Domain aktivieren.
+1. Im easyname-Kundenbereich die Domain anlegen und auf einen Ordner zeigen lassen, z. B. `netpunkt` (bei easyname: Ordner direkt im Webspace). Ein SSL-Zertifikat (Let's Encrypt) für die Domain aktivieren.
 2. Im GitHub-Repository unter **Settings → Secrets and variables → Actions** diese Secrets anlegen (nie in Chat oder Repository schreiben):
    - `EASYNAME_HOST`: SFTP-Server aus dem easyname-Kundenbereich
    - `EASYNAME_USER`, `EASYNAME_PASSWORD`: SFTP-Benutzer und Passwort (am besten ein eigener SFTP-Zugang nur für den Upload)
-   - `EASYNAME_PATH`: der Ordner der Domain, z. B. `/html/netpunkt`
+   - `EASYNAME_PATH`: der Ordner der Domain, so wie ihn SFTP nach dem Login sieht, z. B. `netpunkt`
    - optional `EASYNAME_KNOWN_HOSTS`: Ausgabe von `ssh-keyscan <EASYNAME_HOST>`, damit der Server-Schlüssel fest geprüft wird
    - optional unter **Variables**: `EASYNAME_URL`, z. B. `https://www.netpunkt.at`, für eine Prüfung nach dem Upload
 3. Unter **Actions → Upload zu easyname → Run workflow** einmal starten (danach automatisch bei jedem Push).
