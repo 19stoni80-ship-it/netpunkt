@@ -32,6 +32,11 @@ form{display:grid;gap:14px}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
 label small{font-weight:400;color:var(--soft);font-size:13px}
 input,textarea,select{font:16px Archivo,sans-serif;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%}
+.pwbox{position:relative;display:block}
+.pwbox input{padding-right:52px}
+.pwbox .auge{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--soft);cursor:pointer;display:grid;place-items:center;padding:0;min-height:0}
+.pwbox .auge:hover,.pwbox .auge:focus-visible{color:var(--pk);background:rgba(230,0,126,.08)}
+.pwbox .auge svg{width:22px;height:22px}
 textarea{min-height:90px;resize:vertical}
 .chk{display:flex;align-items:center;gap:10px;font-weight:500}
 .chk input{width:22px;height:22px;min-height:0;accent-color:var(--pk);flex:none}
@@ -263,6 +268,19 @@ header a.h{display:none}header button{padding:0 10px;font-size:13px;min-height:3
 <script>
 {
   const $ = id => document.getElementById(id);
+  // Passwort anzeigen / verbergen (Auge-Knopf in jedem Passwortfeld)
+  const AUGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const AUGE_ZU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  document.querySelectorAll('input[type=password]').forEach(inp => {
+    const box = document.createElement('span'); box.className = 'pwbox';
+    inp.replaceWith(box); box.appendChild(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'auge';
+    const setze = zeigen => { inp.type = zeigen ? 'text' : 'password'; b.innerHTML = zeigen ? AUGE_ZU : AUGE;
+      b.setAttribute('aria-label', zeigen ? 'Passwort verbergen' : 'Passwort anzeigen'); b.title = b.getAttribute('aria-label'); };
+    b.addEventListener('click', () => { setze(inp.type === 'password'); inp.focus(); });
+    inp.form && inp.form.addEventListener('submit', () => setze(false));
+    setze(false); box.appendChild(b);
+  });
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const euro = c => c == null ? '' : (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100)) + ' €';
   const eingabe = c => c == null ? '' : (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100));
