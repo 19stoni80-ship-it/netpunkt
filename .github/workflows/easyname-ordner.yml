@@ -1,0 +1,32 @@
+name: easyname Ordner anzeigen
+
+# Nur manuell: zeigt die Ordner am easyname-Webspace, um den richtigen Upload-Ordner zu finden.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ordner auflisten
+        env:
+          H: ${{ secrets.EASYNAME_HOST }}
+          U: ${{ secrets.EASYNAME_USER }}
+          LFTP_PASSWORD: ${{ secrets.EASYNAME_PASSWORD }}
+          D: ${{ secrets.EASYNAME_PATH }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp --env-password -u "$U" "sftp://$H" <<LFTP
+          set sftp:auto-confirm yes
+          echo "== Start-Ordner nach dem Login =="
+          pwd
+          cls -1F
+          echo "== Upload-Ordner (EASYNAME_PATH) =="
+          cls -1F "$D/"
+          echo "== Darüber =="
+          cls -1F "$D/../"
+          echo "== zwei Ebenen tief ab Start =="
+          find -d 2 .
+          bye
+          LFTP
