@@ -27,7 +27,8 @@ jobs:
           echo "== Darüber =="
           cls -1F "$D/../"
           echo "== Web-Ordner =="
-          cls -l netpunkt/
+          cls -l
+          cls -l netpunkt-daten/
           get -O /tmp logs/netpunkt.at/error_log
           get -O /tmp logs/netpunkt.at/access_ssl_log
           get -O /tmp logs/netpunkt.at/proxy_access_ssl_log
